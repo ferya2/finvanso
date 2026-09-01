@@ -27,7 +27,7 @@ class _HelpCenterPageState extends State<HelpCenterPage> {
         },
         {
           'question': 'Bagaimana cara menghapus akun?',
-          'answer': 'Untuk menghapus akun, hubungi tim support kami melalui email support@finvanso.com dengan subjek "Hapus Akun".',
+          'answer': 'Untuk menghapus akun, hubungi tim supports kami melalui email support@finvanso.com dengan subjek "Hapus Akun".',
         },
       ],
     },
