@@ -97,6 +97,18 @@ jobs:
       - name: Build APK (release-signed)
         run: flutter build apk --release
 
+      # AAB + APK yang SUDAH ditandatangani upload key benar (10:0C:F8...),
+      # tersedia untuk di-download dari run ini (Actions → run → Artifacts)
+      # kalau perlu upload manual ke Play Console.
+      - name: Upload signed AAB & APK (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: finvanso-signed-${{ github.ref_name }}
+          path: |
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
       - name: Attach APK ke GitHub Release
         # Hanya saat dipicu tag v* (dispatch manual tidak punya Release untuk di-attach).
         if: startsWith(github.ref, 'refs/tags/v')
