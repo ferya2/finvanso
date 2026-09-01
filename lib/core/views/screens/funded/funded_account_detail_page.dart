@@ -195,6 +195,8 @@ class _FundedAccountDetailPageState extends State<FundedAccountDetailPage> {
                       _failBanner(dash),
                     ],
                     const SizedBox(height: 12),
+                    _bufferCard(isDark, dash),
+                    const SizedBox(height: 12),
                     _kpiGrid(isDark, dash),
                     const SizedBox(height: 12),
                     _riskCard(isDark, dash),
@@ -342,6 +344,118 @@ class _FundedAccountDetailPageState extends State<FundedAccountDetailPage> {
             textAlign: TextAlign.center,
             style: TextStyle(color: Fx.subtext(isDark), fontSize: 10)),
       ]),
+    );
+  }
+
+  /// Glanceable "how much room is left" panel: remaining daily-loss budget and
+  /// remaining drawdown buffer in absolute money, answering "berapa lagi boleh
+  /// rugi sebelum akun hangus".
+  Widget _bufferCard(bool isDark, FundedDashboard d) {
+    final double dailyLimit = d.dailyLossFloor.abs();
+    final double lossToday = d.todayPnl < 0 ? -d.todayPnl : 0.0;
+    final double dailyRoom =
+        (dailyLimit - lossToday).clamp(0.0, dailyLimit).toDouble();
+    final double dailyUsedPct =
+        dailyLimit == 0 ? 0.0 : (lossToday / dailyLimit).clamp(0.0, 1.0).toDouble();
+
+    final double ddTotal = d.startingBalance - d.drawdownFloor; // total allowed
+    final double ddRoom =
+        (d.currentBalance - d.drawdownFloor).clamp(0.0, double.infinity).toDouble();
+    final double ddUsed = ddTotal <= 0
+        ? 0.0
+        : (d.startingBalance - d.currentBalance).clamp(0.0, ddTotal).toDouble();
+    final double ddUsedPct =
+        ddTotal <= 0 ? 0.0 : (ddUsed / ddTotal).clamp(0.0, 1.0).toDouble();
+
+    Color roomColor(double usedPct, bool empty) {
+      if (empty) return Fx.danger;
+      if (usedPct >= 0.8) return Fx.danger;
+      if (usedPct >= 0.5) return Fx.warning;
+      return Fx.success;
+    }
+
+    final dailyColor =
+        roomColor(dailyUsedPct, dailyLimit > 0 && dailyRoom <= 0);
+    final ddColor = roomColor(ddUsedPct, d.accountFailed && ddRoom <= 0);
+
+    return FxCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _cardTitle(
+              isDark, Icons.health_and_safety_rounded, 'Sisa Ruang Risiko'),
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(
+              child: _bufferTile(isDark, 'Sisa Loss Hari Ini', dailyRoom,
+                  'budget ${Fx.usd(dailyLimit)}', dailyUsedPct, dailyColor),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _bufferTile(isDark, 'Sisa Buffer Drawdown', ddRoom,
+                  'lantai ${Fx.usd(d.drawdownFloor)}', ddUsedPct, ddColor),
+            ),
+          ]),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Fx.subCard(isDark),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(children: [
+              Icon(
+                  d.accountFailed
+                      ? Icons.gpp_bad_rounded
+                      : Icons.tips_and_updates_rounded,
+                  color: d.accountFailed ? Fx.danger : Fx.accent,
+                  size: 18),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  d.accountFailed
+                      ? 'Akun sudah melanggar batas — ruang risiko habis.'
+                      : 'Kamu masih boleh rugi ${Fx.usd(dailyRoom)} lagi hari ini, '
+                          'dan ${Fx.usd(ddRoom)} lagi sebelum akun hangus.',
+                  style: TextStyle(
+                      color: Fx.subtext(isDark), fontSize: 12, height: 1.4),
+                ),
+              ),
+            ]),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bufferTile(bool isDark, String label, double amount, String sub,
+      double usedPct, Color color) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: color.withValues(alpha: 0.30)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label,
+              style: TextStyle(
+                  color: Fx.subtext(isDark),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600)),
+          const SizedBox(height: 6),
+          Text(Fx.usd(amount),
+              style: TextStyle(
+                  color: color, fontSize: 20, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
+          FxMeter(value: usedPct, color: color),
+          const SizedBox(height: 6),
+          Text('${(usedPct * 100).toStringAsFixed(0)}% terpakai • $sub',
+              style: TextStyle(color: Fx.subtext(isDark), fontSize: 10)),
+        ],
+      ),
     );
   }
 
