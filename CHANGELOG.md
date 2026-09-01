@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/ferya2/finvanso/compare/v1.2.0...v1.2.1) (2026-09-01)
+
+
+### Bug Fixes
+
+* **android:** strip sensitive Quick Block permissions from merged manifest ([e003ac6](https://github.com/ferya2/finvanso/commit/e003ac652122947ab9665af9da034a28912c63c0))
+
 # [1.2.0](https://github.com/ferya2/finvanso/compare/v1.1.0...v1.2.0) (2026-09-01)
 
 
