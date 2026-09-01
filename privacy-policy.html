@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kebijakan Privasi aplikasi Finvanso — proyek portofolio pribadi.">
+<meta name="color-scheme" content="light dark">
+<title>Kebijakan Privasi — Finvanso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+<style>
+  :root {
+    --ground: #F6F7FB;
+    --surface: #FFFFFF;
+    --surface-2: #EFF1F8;
+    --ink: #171A26;
+    --muted: #5C627A;
+    --faint: #878CA3;
+    --accent: #5B5BE6;
+    --accent-ink: #4B44D6;
+    --border: #E3E5F0;
+    --notice-bg: #FDF5E6;
+    --notice-border: #EEC983;
+    --notice-ink: #8A5A08;
+    --good: #0E7C6E;
+    --shadow: 0 1px 2px rgba(23,26,38,.04), 0 10px 30px rgba(23,26,38,.06);
+    --radius: 16px;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0A0B11;
+      --surface: #14151E;
+      --surface-2: #1C1D28;
+      --ink: #ECEDF4;
+      --muted: #9DA1B8;
+      --faint: #71768E;
+      --accent: #8A8CFF;
+      --accent-ink: #A9ABFF;
+      --border: #262835;
+      --notice-bg: #221C10;
+      --notice-border: #574722;
+      --notice-ink: #EBC77C;
+      --good: #43D1C0;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0A0B11;
+    --surface: #14151E;
+    --surface-2: #1C1D28;
+    --ink: #ECEDF4;
+    --muted: #9DA1B8;
+    --faint: #71768E;
+    --accent: #8A8CFF;
+    --accent-ink: #A9ABFF;
+    --border: #262835;
+    --notice-bg: #221C10;
+    --notice-border: #574722;
+    --notice-ink: #EBC77C;
+    --good: #43D1C0;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 22px 88px; }
+
+  /* ---- Header ---- */
+  header.top {
+    padding: 56px 0 8px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .brandrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .mark {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent), #8B5CF6);
+    display: grid; place-items: center;
+    color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 22px;
+    box-shadow: 0 6px 18px rgba(91,91,230,.35);
+  }
+  .wordmark { font-weight: 600; font-size: 19px; letter-spacing: -0.01em; }
+  .pill {
+    margin-left: auto;
+    font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding: 6px 12px; border-radius: 999px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 26px 0 10px;
+  }
+  .meta {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    color: var(--faint); font-size: 14px; margin-bottom: 4px;
+  }
+  .meta b { color: var(--muted); font-weight: 600; }
+
+  /* ---- Portfolio notice ---- */
+  .notice {
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 8px 0 40px;
+    display: grid; grid-template-columns: auto 1fr; gap: 16px;
+    align-items: start;
+  }
+  .notice .ico {
+    width: 34px; height: 34px; border-radius: 9px; flex: none;
+    background: color-mix(in srgb, var(--notice-ink) 16%, transparent);
+    display: grid; place-items: center; font-size: 19px;
+  }
+  .notice h2 {
+    margin: 2px 0 6px; font-size: 1.02rem; color: var(--notice-ink);
+    font-family: var(--font-body); font-weight: 700; letter-spacing: 0;
+  }
+  .notice p { margin: 0; color: var(--notice-ink); font-size: 15px; line-height: 1.6; }
+
+  /* ---- TOC ---- */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 44px;
+    box-shadow: var(--shadow);
+  }
+  .toc .lbl {
+    font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 12px;
+  }
+  .toc ol {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px;
+    counter-reset: toc;
+    font-size: 15px;
+  }
+  .toc li { counter-increment: toc; }
+  .toc a {
+    color: var(--muted); text-decoration: none; display: flex; gap: 10px; padding: 3px 0;
+    border-radius: 6px;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    color: var(--accent-ink); font-variant-numeric: tabular-nums;
+    font-weight: 600; font-size: 13px;
+  }
+  .toc a:hover { color: var(--ink); }
+
+  /* ---- Sections ---- */
+  main { display: flex; flex-direction: column; gap: 44px; }
+  section { scroll-margin-top: 24px; }
+  h2.sec {
+    font-family: var(--font-body);
+    font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em;
+    margin: 0 0 14px; text-wrap: balance;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2.sec .n {
+    font-family: var(--font-display);
+    font-size: 1rem; color: var(--accent-ink); font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 6px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent-ink); text-underline-offset: 2px; }
+  strong { font-weight: 600; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .88em; background: var(--surface-2); padding: 1px 6px; border-radius: 6px;
+  }
+  ul.clean { margin: 0 0 14px; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  ul.clean li { position: relative; padding-left: 24px; }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 4px; top: 11px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .lead { font-size: 1.06rem; color: var(--muted); }
+
+  /* ---- Data table ---- */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 15px; background: var(--surface); }
+  th, td { text-align: left; padding: 13px 16px; vertical-align: top; border-bottom: 1px solid var(--border); }
+  thead th {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--faint); font-weight: 600; background: var(--surface-2);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td b { font-weight: 600; }
+
+  /* ---- Summary chips ---- */
+  .summary {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .summary .lbl { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+  .summary ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .summary li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; }
+  .summary .tick { color: var(--good); flex: none; margin-top: 2px; font-weight: 700; }
+
+  .callout-good {
+    border-left: 3px solid var(--good);
+    background: color-mix(in srgb, var(--good) 8%, transparent);
+    padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 4px 0 14px;
+    font-size: 15px;
+  }
+
+  footer {
+    margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--border);
+    color: var(--faint); font-size: 14px;
+    display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .toc ol { grid-template-columns: 1fr; }
+    .notice { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandrow">
+      <div class="mark">F</div>
+      <span class="wordmark">Finvanso</span>
+      <span class="pill">Proyek Portofolio</span>
+    </div>
+    <h1>Kebijakan Privasi</h1>
+    <div class="meta">
+      <span><b>Berlaku sejak</b> 19 Agustus 2026</span>
+      <span><b>Aplikasi</b> Finvanso (com.ryyarf.finvanso)</span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <div class="ico">🎓</div>
+    <div>
+      <h2>Aplikasi ini adalah proyek portofolio</h2>
+      <p>Finvanso dibuat oleh seorang pengembang independen sebagai <strong>proyek portofolio &amp; demonstrasi</strong> untuk menampilkan kemampuan pengembangan aplikasi — bukan produk komersial dan tidak dijalankan untuk mengambil keuntungan dari datamu. Meski begitu, data yang kamu percayakan tetap kami perlakukan dengan serius sesuai kebijakan di bawah ini.</p>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="lbl">Ringkasan singkat</div>
+    <ul>
+      <li><span class="tick">✓</span><span>Sebagian besar data (jurnal trading, akun funded, catatan) disimpan <strong>lokal di perangkatmu</strong>.</span></li>
+      <li><span class="tick">✓</span><span>Login (email, Google, atau Apple) hanya untuk <strong>identitas dan pencadangan</strong>.</span></li>
+      <li><span class="tick">✓</span><span>Backup ke cloud bersifat <strong>opsional</strong> dan hanya bisa diakses oleh akunmu sendiri.</span></li>
+      <li><span class="tick">✓</span><span>Kami <strong>tidak menjual data</strong>, tidak menampilkan iklan, dan tidak melakukan pelacakan untuk pemasaran.</span></li>
+    </ul>
+  </div>
+
+  <nav class="toc" aria-label="Daftar isi">
+    <div class="lbl">Di halaman ini</div>
+    <ol>
+      <li><a href="#tentang">Tentang aplikasi ini</a></li>
+      <li><a href="#data">Data yang dikumpulkan</a></li>
+      <li><a href="#penggunaan">Cara data digunakan</a></li>
+      <li><a href="#penyimpanan">Penyimpanan lokal &amp; cloud</a></li>
+      <li><a href="#akun">Login &amp; data akun</a></li>
+      <li><a href="#pihakketiga">Layanan pihak ketiga</a></li>
+      <li><a href="#keamanan">Keamanan</a></li>
+      <li><a href="#retensi">Retensi &amp; penghapusan</a></li>
+      <li><a href="#anak">Privasi anak</a></li>
+      <li><a href="#perubahan">Perubahan kebijakan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="tentang">
+      <h2 class="sec"><span class="n">01</span> Tentang aplikasi ini</h2>
+      <p class="lead">Finvanso adalah aplikasi bantu konsistensi untuk trader — mencatat jurnal trading, memantau kalender ekonomi, dan melacak akun <em>funded</em> / prop firm.</p>
+      <p>Sekali lagi kami tekankan: <strong>ini adalah proyek portofolio pribadi</strong>, dibangun untuk tujuan pembelajaran dan demonstrasi. Kebijakan ini menjelaskan data apa yang diproses, bagaimana, dan pilihan yang kamu miliki.</p>
+    </section>
+
+    <section id="data">
+      <h2 class="sec"><span class="n">02</span> Data yang dikumpulkan</h2>
+      <p>Kami menganut prinsip <strong>data seminimal mungkin</strong>. Yang mungkin diproses:</p>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Jenis data</th><th>Contoh</th><th>Sumber</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Data akun</b></td><td>Alamat email; atau nama &amp; email dari Google/Apple. Login anonim tidak menyertakan data pribadi.</td><td>Kamu / penyedia login</td></tr>
+            <tr><td><b>Data trading</b></td><td>Jurnal (pair, entry/exit, lot, profit/loss, sesi, emosi, catatan), akun funded, transaksi.</td><td>Kamu masukkan sendiri</td></tr>
+            <tr><td><b>Preferensi aplikasi</b></td><td>Tema, pengaturan target/limit, konfigurasi sinkronisasi.</td><td>Perangkatmu</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="callout-good">Kami <strong>tidak</strong> mengumpulkan lokasi, daftar kontak, data biometrik, maupun identifier iklan.</p>
+    </section>
+
+    <section id="penggunaan">
+      <h2 class="sec"><span class="n">03</span> Cara data digunakan</h2>
+      <ul class="clean">
+        <li>Menyediakan fitur inti: jurnal, statistik, kalender ekonomi, dan pelacakan akun funded.</li>
+        <li>Mengautentikasi kamu dan mengaitkan pencadangan dengan akunmu.</li>
+        <li>Menyinkronkan atau mencadangkan data <em>hanya bila kamu memilihnya</em>.</li>
+      </ul>
+      <p>Data <strong>tidak</strong> digunakan untuk iklan, tidak dijual, dan tidak dibagikan ke pihak lain untuk tujuan pemasaran.</p>
+    </section>
+
+    <section id="penyimpanan">
+      <h2 class="sec"><span class="n">04</span> Penyimpanan lokal &amp; cloud</h2>
+      <h3>Lokal lebih dulu</h3>
+      <p>Secara bawaan, seluruh data trading disimpan <strong>di perangkatmu</strong> dalam basis data lokal (SQLite). Menghapus (uninstall) aplikasi akan menghapus data lokal ini.</p>
+      <h3>Backup cloud (opsional)</h3>
+      <p>Bila kamu menekan “Backup ke Cloud”, salinan data disimpan di Google Cloud Firestore pada dokumen unik milik akunmu (<code>backups/&lt;ID&nbsp;pengguna&gt;</code>). Aturan keamanan memastikan <strong>hanya kamu — pengguna yang login — yang dapat membaca dan menulis</strong> cadangan tersebut. Orang lain tidak bisa mengaksesnya walau mengetahui ID-mu.</p>
+      <h3>Backup file (opsional)</h3>
+      <p>Kamu juga bisa mengekspor cadangan sebagai file <code>.fvbackup</code> yang kamu simpan atau bagikan sendiri, sepenuhnya offline.</p>
+    </section>
+
+    <section id="akun">
+      <h2 class="sec"><span class="n">05</span> Login &amp; data akun</h2>
+      <ul class="clean">
+        <li><strong>Email &amp; Password</strong> — dikelola oleh Firebase Authentication (Google).</li>
+        <li><strong>Google Sign-In</strong> &amp; <strong>Sign in with Apple</strong> — kami hanya menerima pengenal dasar (email, dan nama bila tersedia) untuk membuat akunmu.</li>
+        <li><strong>Mode anonim</strong> — kamu bisa memakai aplikasi tanpa memberi data pribadi; data tetap lokal dan tidak bisa dicadangkan ke cloud.</li>
+      </ul>
+      <p>Pengaturan ulang kata sandi dilakukan lewat tautan yang dikirim ke emailmu.</p>
+    </section>
+
+    <section id="pihakketiga">
+      <h2 class="sec"><span class="n">06</span> Layanan pihak ketiga</h2>
+      <ul class="clean">
+        <li><strong>Google Firebase</strong> (Authentication &amp; Cloud Firestore) — memproses email dan data cadangan. Tunduk pada <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Kebijakan Privasi Firebase/Google</a>.</li>
+        <li><strong>Google &amp; Apple</strong> — penyedia login sosial yang kamu pilih.</li>
+        <li><strong>Google Sheets</strong> (opsional) — bila kamu mengaktifkan sinkronisasi, data jurnal dikirim ke Google Sheet <em>milikmu sendiri</em> melalui skrip yang kamu deploy.</li>
+        <li><strong>Sumber kalender ekonomi</strong> — aplikasi mengambil jadwal ekonomi dari sumber publik; tidak ada data pribadimu yang dikirim.</li>
+      </ul>
+    </section>
+
+    <section id="keamanan">
+      <h2 class="sec"><span class="n">07</span> Keamanan</h2>
+      <p>Data dikirim melalui koneksi terenkripsi (HTTPS/TLS). Data cadangan cloud disimpan di infrastruktur Firebase (terenkripsi saat transit dan saat disimpan) serta dibatasi per akun oleh aturan keamanan. Namun, tidak ada metode penyimpanan atau transmisi yang 100% aman, sehingga kami tidak dapat menjamin keamanan mutlak.</p>
+    </section>
+
+    <section id="retensi">
+      <h2 class="sec"><span class="n">08</span> Retensi &amp; penghapusan data</h2>
+      <ul class="clean">
+        <li><strong>Data lokal</strong> — dihapus saat kamu meng-uninstall aplikasi atau menghapusnya di dalam aplikasi.</li>
+        <li><strong>Cadangan cloud</strong> — tertimpa saat kamu backup ulang, dan dapat dihapus atas permintaanmu.</li>
+        <li><strong>Hapus akun &amp; data</strong> — kirim email dengan subjek “Hapus Akun” ke kontak di bawah; akun autentikasi dan dokumen cadangan terkait akan dihapus.</li>
+      </ul>
+    </section>
+
+    <section id="anak">
+      <h2 class="sec"><span class="n">09</span> Privasi anak</h2>
+      <p>Aplikasi ini tidak ditujukan untuk anak di bawah 13 tahun dan tidak dengan sengaja mengumpulkan data pribadi anak. Bila kamu yakin seorang anak telah memberi kami data, hubungi kami agar dapat dihapus.</p>
+    </section>
+
+    <section id="perubahan">
+      <h2 class="sec"><span class="n">10</span> Perubahan kebijakan</h2>
+      <p>Kebijakan ini dapat diperbarui sewaktu-waktu. Perubahan akan tercermin pada tanggal “Berlaku sejak” di bagian atas halaman. Sebagai proyek portofolio, pembaruan biasanya berkaitan dengan penambahan atau penyederhanaan fitur.</p>
+    </section>
+
+    <section id="kontak">
+      <h2 class="sec"><span class="n">11</span> Kontak</h2>
+      <p>Pertanyaan seputar privasi atau permintaan penghapusan data dapat dikirim ke:</p>
+      <p><a href="mailto:support@finvanso.com">support@finvanso.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Finvanso — proyek portofolio pribadi.</span>
+    <span>Berlaku sejak 19 Agustus 2026</span>
+  </footer>
+</div>
+</body>
+</html>

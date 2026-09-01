@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "230332588366",
+    "project_id": "finvanso-app",
+    "storage_bucket": "finvanso-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230332588366:android:4fd8191b4cc59f9dbb7e1f",
+        "android_client_info": {
+          "package_name": "com.ryyarf.finvanso"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "230332588366-3nr6p6eheullrlov1it6s6727lom3klv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ryyarf.finvanso",
+            "certificate_hash": "100cf84eda04382c91e083fa1218968faabb8225"
+          }
+        },
+        {
+          "client_id": "230332588366-mlk1hhc511hjg10uaeqvkisnqe96p3dr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiHdJUYt1HjMbXFSWYd3u_SeOAmUbNeTQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "230332588366-mlk1hhc511hjg10uaeqvkisnqe96p3dr.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "230332588366-ba90muqsmmkvj3lfnno9ijofv9ieomho.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ryyarf.finvanso"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quick_block_accessibility_label">Finvanso Quick Block</string>
+    <string name="quick_block_accessibility_description">Mendeteksi pembukaan aplikasi yang sedang Anda blokir agar tidak terjadi overtrade. Hanya aktif saat sesi Quick Block berjalan.</string>
+</resources>
