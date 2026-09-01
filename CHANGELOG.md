@@ -1,3 +1,10 @@
+## [1.2.2](https://github.com/ferya2/finvanso/compare/v1.2.1...v1.2.2) (2026-09-01)
+
+
+### Bug Fixes
+
+* **android:** keep tools:node=remove ACTIVE for sensitive perms + CI diagnostic ([5d725cd](https://github.com/ferya2/finvanso/commit/5d725cd79d966d5bde15bd2cba55dbe280083d15))
+
 ## [1.2.1](https://github.com/ferya2/finvanso/compare/v1.2.0...v1.2.1) (2026-09-01)
 
 
