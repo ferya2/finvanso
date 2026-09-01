@@ -66,7 +66,7 @@ Workflow [`.github/workflows/deploy-play-store.yml`](.github/workflows/deploy-pl
 
 | Pemicu | Aksi |
 | --- | --- |
-| Push git tag `v*` (mis. `v1.0.1`) | Build → upload ke **closed testing (Alpha)** |
+| Push git tag `v*` (mis. `v1.0.1`) | Build → upload ke **closed testing (Alpha)** + attach `finvanso-vX.Y.Z.apk` ke GitHub Release |
 | Actions → *Run workflow* → `track: closed` | Build → upload ulang ke **closed testing (Alpha)** (redeploy manual) |
 | Actions → *Run workflow* → `track: production` | **Promote** build yang sudah ada di Alpha → **production** (tanpa rebuild) |
 

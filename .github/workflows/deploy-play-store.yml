@@ -44,6 +44,8 @@ jobs:
       github.event_name == 'push' ||
       (github.event_name == 'workflow_dispatch' && inputs.track == 'closed')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write            # untuk attach APK ke GitHub Release
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -89,6 +91,27 @@ jobs:
         run: |
           grep -E '^version:' pubspec.yaml
           flutter build appbundle --release
+
+      # APK release-signed untuk di-attach ke GitHub Release (buat sideload/tes).
+      # Dibuat & di-attach SEBELUM upload Play, biar APK tetap nempel walau Play gagal.
+      - name: Build APK (release-signed)
+        run: flutter build apk --release
+
+      - name: Attach APK ke GitHub Release
+        # Hanya saat dipicu tag v* (dispatch manual tidak punya Release untuk di-attach).
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          cp build/app/outputs/flutter-apk/app-release.apk "finvanso-${TAG}.apk"
+          # Attach hanya kalau Release-nya sudah ada (aman untuk tag bootstrap tanpa Release).
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "finvanso-${TAG}.apk" --clobber
+            echo "APK ter-attach ke Release $TAG"
+          else
+            echo "Belum ada GitHub Release untuk $TAG — lewati attach APK."
+          fi
 
       - name: Upload to Play Store (closed testing / Alpha)
         uses: r0adkll/upload-google-play@v1
