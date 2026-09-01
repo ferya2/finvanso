@@ -6,10 +6,14 @@
     <!--
       Rilis awal: PAKSA permission sensitif Quick Block agar TIDAK ikut ke
       merged manifest (walau ada dependency yang menyuntiknya), supaya upload
-      ke Play tidak kena review sensitive-permission. Hapus blok "remove" ini
-      saat Quick Block diaktifkan lagi (bersamaan me-restore blok di bawah).
+      ke Play tidak kena review sensitive-permission.
+      PENTING: baris tools:node="remove" di bawah HARUS AKTIF (JANGAN dikomen).
+      Ini instruksi yang MENGHAPUS permission dari AAB — kalau dikomen, hapusnya
+      tidak jalan dan permission-nya tetap ikut. Hapus baris-baris ini nanti
+      saat Quick Block diaktifkan lagi.
     -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" tools:node="remove" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:node="remove" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
