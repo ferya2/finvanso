@@ -1,0 +1,21 @@
+default_platform(:android)
+
+platform :android do
+  desc "Promote rilis yang ADA di closed testing (Alpha) ke production (tanpa rebuild)"
+  lane :promote_closed_to_production do
+    upload_to_play_store(
+      package_name: "com.ryyarf.finvanso",
+      json_key: "play-service-account.json",
+      track: "alpha",
+      track_promote_to: "production",
+      # Jangan upload artefak baru — cukup pindahkan versi yang sudah dites.
+      skip_upload_aab: true,
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true,
+      release_status: "completed"
+    )
+  end
+end

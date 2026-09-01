@@ -1,0 +1,46 @@
+name: Release
+
+# Auto-versioning pakai semantic-release + Conventional Commits.
+# Tiap push ke main, semantic-release:
+#   1. analisa commit ("feat:" / "fix:" / "BREAKING CHANGE:") -> tentukan versi berikutnya
+#   2. update pubspec.yaml + CHANGELOG.md, commit balik ke main ([skip ci])
+#   3. bikin tag vX.Y.Z + GitHub Release (catatan rilis otomatis)
+#   4. tag vX.Y.Z memicu deploy-play-store.yml -> build & upload ke closed testing (Alpha)
+#
+# WAJIB secret RELEASE_PAT = Personal Access Token (fine-grained) untuk repo ini,
+# dengan izin: Contents = Read and write, Pull requests = Read and write.
+# Kenapa PAT (bukan GITHUB_TOKEN bawaan)? Tag yang dibuat GITHUB_TOKEN TIDAK
+# memicu workflow lain (proteksi anti-loop GitHub) -> deploy tidak akan jalan.
+# Dengan PAT, tag-nya memicu deploy-play-store.yml.
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # semantic-release butuh seluruh history + tag
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install semantic-release
+        run: npm install
+
+      - name: Run semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
+        run: npx semantic-release

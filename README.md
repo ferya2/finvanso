@@ -60,6 +60,109 @@ storeFile=finvanso-release.jks
 
 ---
 
+## CI/CD — Auto-Deploy ke Play Store (GitHub Actions)
+
+Workflow [`.github/workflows/deploy-play-store.yml`](.github/workflows/deploy-play-store.yml) otomatis mem-build AAB **release-signed** dan mengunggahnya ke Play Store.
+
+| Pemicu | Aksi |
+| --- | --- |
+| Push git tag `v*` (mis. `v1.0.1`) | Build → upload ke **closed testing (Alpha)** |
+| Actions → *Run workflow* → `track: closed` | Build → upload ulang ke **closed testing (Alpha)** (redeploy manual) |
+| Actions → *Run workflow* → `track: production` | **Promote** build yang sudah ada di Alpha → **production** (tanpa rebuild) |
+
+> Track closed testing di app ini = **Alpha** (`alpha`). Alur yang disarankan: **tag `v*` → tes di closed testing → puas → Run workflow `production`**. Yang naik ke production adalah build yang **persis** kamu tes (promote via fastlane, bukan build ulang).
+>
+> ⚠️ **Production masih terkunci** sampai Google memberi **akses produksi** (akun personal wajib selesaikan syarat closed testing dulu — umumnya 12 tester + 14 hari, lalu apply). Sebelum di-approve, `track: production` akan ditolak API. Sampai itu, pakai `track: closed` / tag saja.
+>
+> `versionName` **dan** `versionCode` diambil langsung dari `pubspec.yaml` (`X.Y.Z+N`), yang di-bump otomatis oleh semantic-release (lihat section *Auto-Versioning*). Build di CI tidak meng-override versi.
+
+### Setup sekali di awal (WAJIB, dilakukan pemilik akun)
+
+**1. Upload manual 1× dulu.** Google Play API tidak bisa membuat app baru & enrollment Play App Signing terjadi di upload pertama. Buat app `com.ryyarf.finvanso` di Play Console, lalu upload `app-release.aab` (versionCode 2) ke track internal **secara manual** sekali.
+
+**2. Buat Service Account + aktifkan API.**
+- [Google Cloud Console](https://console.cloud.google.com) → project yang sama dengan Play → **APIs & Services** → enable **Google Play Android Developer API**.
+- **IAM & Admin → Service Accounts** → *Create* → buka service account → **Keys → Add key → JSON** → download.
+- [Play Console](https://play.google.com/console) → **Users and permissions** → *Invite user* → masukkan email service account → beri akses rilis (Release apps to testing/production).
+
+**3. Isi GitHub Secrets** (repo → *Settings → Secrets and variables → Actions → New repository secret*):
+
+| Secret | Cara isi |
+| --- | --- |
+| `PLAY_SERVICE_ACCOUNT_JSON` | tempel **seluruh isi** file JSON service account |
+| `KEYSTORE_BASE64` | hasil `base64 -i android/app/finvanso-release.jks \| pbcopy` (macOS) |
+| `STORE_PASSWORD` | `ymcZn3G1P23epxWNKMyjWFn5xq1Q` |
+| `KEY_PASSWORD` | `ymcZn3G1P23epxWNKMyjWFn5xq1Q` |
+| `KEY_ALIAS` | `finvanso` |
+
+```bash
+# encode keystore ke base64 untuk secret KEYSTORE_BASE64 (macOS):
+base64 -i android/app/finvanso-release.jks | pbcopy   # sudah tercopy, tinggal paste
+```
+
+### Cara rilis setelah setup
+
+```bash
+# Rilis ke closed testing (Alpha):
+git tag v1.0.1 && git push origin v1.0.1
+
+# Naik ke production (nanti, setelah akses produksi di-approve & puas tes closed):
+#   GitHub → tab Actions → "Deploy to Play Store" → Run workflow → track: production
+```
+
+> **Catatan versionCode:** `versionCode` = build number di `pubspec.yaml` (bagian `+N`). Pastikan `+N` di pubspec **lebih tinggi** dari versionCode tertinggi yang pernah kamu upload manual, kalau tidak build baru ditolak Play. Angka ini naik otomatis tiap rilis via semantic-release.
+>
+> **Jangan pernah commit** `android/play-service-account.json` — sudah masuk `.gitignore`. Secret hanya hidup di GitHub Secrets.
+
+---
+
+## Auto-Versioning (semantic-release + Conventional Commits)
+
+Kamu **tidak perlu `git tag` manual** lagi. Versi & tag dibuat otomatis dari pesan commit.
+
+Workflow [`.github/workflows/release.yml`](.github/workflows/release.yml) jalan tiap push ke `main`:
+1. Analisa commit sejak rilis terakhir → tentukan versi berikutnya.
+2. Update `version:` di [pubspec.yaml](pubspec.yaml) + tulis `CHANGELOG.md`, commit balik (`[skip ci]`).
+3. Bikin tag `vX.Y.Z` + GitHub Release.
+4. Tag `vX.Y.Z` memicu [deploy-play-store.yml](.github/workflows/deploy-play-store.yml) → build & upload ke **closed testing (Alpha)**.
+
+### Format commit (Conventional Commits)
+
+| Prefix commit | Efek versi | Contoh |
+| --- | --- | --- |
+| `fix: ...` | patch — `1.0.0 → 1.0.1` | `fix: perbaiki crash saat backup kosong` |
+| `feat: ...` | minor — `1.0.0 → 1.1.0` | `feat: tambah export xlsx funded` |
+| `feat!: ...` atau footer `BREAKING CHANGE:` | major — `1.0.0 → 2.0.0` | `feat!: ganti skema database` |
+| `chore:` / `docs:` / `refactor:` / `test:` / `ci:` | **tidak** rilis | `docs: update README` |
+
+> Yang di-update di `pubspec.yaml`: **semver (`X.Y.Z`) DAN build number (`+N`, naik +1 tiap rilis)**. `pubspec.yaml` jadi satu-satunya sumber versi — CI build langsung dari sini, jadi `versionName` & `versionCode` di Play persis ikut nilai ini. Lihat [scripts/set_pubspec_version.sh](scripts/set_pubspec_version.sh).
+
+### Setup sekali di awal
+
+**1. Buat Personal Access Token (PAT).** Tag yang dibuat `GITHUB_TOKEN` bawaan **tidak** memicu workflow lain, jadi deploy tak akan jalan tanpa PAT.
+- GitHub → *Settings → Developer settings → Fine-grained tokens* → *Generate new token*.
+- Repository access: **Only select repositories** → repo ini.
+- Permissions: **Contents = Read and write**, **Pull requests = Read and write**.
+- Simpan sebagai secret repo bernama **`RELEASE_PAT`** (*Settings → Secrets and variables → Actions*).
+
+**2. Bootstrap versi awal (sekali).** Supaya semantic-release tahu titik mulai = `1.0.0`, buat baseline tag di commit sekarang:
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+> ⚠️ Push tag ini **langsung memicu deploy** build `1.0.0` (versionCode = build number di pubspec, saat ini `+3`) ke Alpha. Itu memang yang diinginkan untuk rilis otomatis pertama. Pastikan `+3` di atas versionCode tertinggi yang sudah pernah kamu upload manual; kalau belum mau deploy, tunda langkah ini sampai file workflow sudah di `main`.
+
+### Cara pakai sehari-hari
+
+```bash
+git commit -m "feat: tambah filter tanggal di jurnal"
+git push origin main
+# → release.yml jalan → v1.1.0 dibuat → deploy ke Alpha otomatis
+```
+
+Tidak perlu tag manual lagi. Naik ke production tetap manual & sadar: Actions → *Run workflow* → `track: production` (setelah akses produksi di-approve).
+
+---
+
 ## Play Store — Akun Demo (App Access)
 
 Play Console minta **akun uji** di bagian **App access** supaya reviewer bisa mengetes fitur yang butuh login (di app ini: **Backup & Restore cloud**). Akun demo sudah dibuat di Firebase project `finvanso-app`:

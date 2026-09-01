@@ -1,0 +1,5 @@
+source "https://rubygems.org"
+
+# Dipakai oleh .github/workflows/deploy-play-store.yml untuk promote
+# rilis internal -> production lewat Google Play Developer API.
+gem "fastlane"

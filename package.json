@@ -1,0 +1,14 @@
+{
+  "name": "finvanso-release",
+  "version": "0.0.0-managed",
+  "private": true,
+  "description": "Konfigurasi semantic-release untuk auto-versioning Finvanso. BUKAN bagian dari app Flutter — hanya dipakai CI untuk menentukan versi & bikin tag/rilis.",
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/exec": "^7.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/release-notes-generator": "^14.0.3",
+    "semantic-release": "^24.2.3"
+  }
+}

@@ -1,0 +1,125 @@
+name: Deploy to Play Store
+
+# Rilis ke Play Store.
+#   • push tag  v*          -> build release-signed AAB -> upload ke CLOSED TESTING (Alpha)
+#   • Run workflow (manual) -> pilih track:
+#        closed      = build + upload ke closed testing / Alpha (redeploy manual)
+#        production  = PROMOTE build yang sudah ada di Alpha -> production, tanpa rebuild
+#                      (jadi yang dites = yang rilis; butuh akses produksi sudah di-approve Google)
+#
+# Butuh GitHub Secrets (Settings -> Secrets and variables -> Actions):
+#   KEYSTORE_BASE64            base64 dari android/app/finvanso-release.jks
+#   STORE_PASSWORD             = key.properties storePassword
+#   KEY_PASSWORD               = key.properties keyPassword
+#   KEY_ALIAS                  = key.properties keyAlias  (finvanso)
+#   PLAY_SERVICE_ACCOUNT_JSON  isi JSON service account Google Play
+# Lihat README "CI/CD — Auto-Deploy ke Play Store" untuk langkah setup.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Tujuan rilis'
+        type: choice
+        required: true
+        default: closed
+        options:
+          - closed        # closed testing (Alpha)
+          - production    # promote Alpha -> production (butuh akses produksi sudah di-approve)
+
+env:
+  PACKAGE_NAME: com.ryyarf.finvanso
+  FLUTTER_VERSION: 3.35.3
+  # versionName & versionCode diambil langsung dari pubspec.yaml (X.Y.Z+N),
+  # yang di-bump otomatis oleh semantic-release. pubspec = sumber tunggal versi.
+
+jobs:
+  # ── Build release-signed + upload ke CLOSED TESTING (Alpha) ────────────
+  deploy-closed:
+    # Jalan saat: push tag v*  ATAU  dispatch manual dengan track = closed
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_dispatch' && inputs.track == 'closed')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # Rekonstruksi keystore + key.properties dari Secrets supaya
+      # build.gradle.kts memakai signing RELEASE (bukan fallback debug).
+      - name: Restore release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: echo "$KEYSTORE_BASE64" | base64 --decode > android/app/finvanso-release.jks
+
+      - name: Create key.properties
+        env:
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          cat > android/key.properties <<EOF
+          storePassword=$STORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=finvanso-release.jks
+          EOF
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build App Bundle (release-signed)
+        # versionName & versionCode diambil dari pubspec.yaml (di-bump semantic-release).
+        run: |
+          grep -E '^version:' pubspec.yaml
+          flutter build appbundle --release
+
+      - name: Upload to Play Store (closed testing / Alpha)
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ env.PACKAGE_NAME }}
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: alpha
+          status: completed
+
+  # ── Promote build Alpha (closed) -> PRODUCTION (tanpa rebuild) ─────────
+  promote-production:
+    # Jalan hanya saat dispatch manual dengan track = production
+    if: github.event_name == 'workflow_dispatch' && inputs.track == 'production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby + fastlane
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: android
+
+      - name: Write service account key
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > android/play-service-account.json
+
+      - name: Promote Alpha release to production
+        working-directory: android
+        run: bundle exec fastlane promote_closed_to_production

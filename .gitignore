@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Node (semantic-release CI tooling — bukan bagian app Flutter)
+node_modules/
+package-lock.json

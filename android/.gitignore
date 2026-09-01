@@ -12,3 +12,10 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Google Play service account key (dipakai CI, JANGAN commit)
+play-service-account.json
+# fastlane
+fastlane/report.xml
+fastlane/README.md
+vendor/bundle/
