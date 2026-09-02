@@ -92,18 +92,23 @@ jobs:
           grep -E '^version:' pubspec.yaml
           flutter build appbundle --release
 
-      # DIAGNOSTIK: cetak permission & service yang BENAR-BENAR masuk merged
-      # manifest (yang jadi isi AAB), supaya bisa dipastikan tidak ada permission
-      # sensitif. Aman dihapus setelah rilis pertama beres.
-      - name: DEBUG - permissions di merged manifest
+      # DIAGNOSTIK DEFINITIF: (1) permission ASLI di dalam AAB via bundletool
+      # (persis yang Play analisa), (2) blame report = SUMBER tiap permission.
+      # Aman dihapus setelah rilis pertama beres.
+      - name: DEBUG - permissions di AAB + sumbernya
         run: |
-          echo "::group::Merged manifest (release) permissions & services"
-          for f in $(find build android/app/build -path "*release*" -name "AndroidManifest.xml" 2>/dev/null | grep -iE "app.*merged|merged.*app|processReleaseManifest|bundle_manifest"); do
-            echo "### $f"
-            echo "-- uses-permission --"
-            grep -oE 'android\.permission\.[A-Z_]+' "$f" | sort -u || true
-            echo "-- services --"
-            grep -oE '<service[^>]*android:name="[^"]*"' "$f" || echo "(none)"
+          echo "::group::Permissions ASLI di AAB (bundletool)"
+          curl -sL -o /tmp/bundletool.jar https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar
+          java -jar /tmp/bundletool.jar dump manifest \
+            --bundle build/app/outputs/bundle/release/app-release.aab \
+            | grep -oE 'android\.permission\.[A-Z_]+' | sort -u
+          echo "::endgroup::"
+          echo "::group::BLAME - sumber tiap permission sensitif"
+          BLAME=$(find build/app -name "manifest-merger-blame-release-report.txt" 2>/dev/null | head -1)
+          echo "blame file: $BLAME"
+          for P in QUERY_ALL_PACKAGES BIND_ACCESSIBILITY_SERVICE PACKAGE_USAGE_STATS SYSTEM_ALERT_WINDOW FOREGROUND_SERVICE_SPECIAL_USE USE_BIOMETRIC DUMP; do
+            echo "===== $P ====="
+            if [ -n "$BLAME" ]; then grep -n -B1 -A2 "$P" "$BLAME" | head -8; else echo "(blame report tidak ditemukan)"; fi
           done
           echo "::endgroup::"
 
