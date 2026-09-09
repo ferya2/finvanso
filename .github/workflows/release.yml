@@ -21,6 +21,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  actions: write   # untuk men-dispatch workflow Deploy setelah rilis
 
 jobs:
   release:
@@ -44,3 +45,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
         run: npx semantic-release
+
+      # Kalau rilis baru dibuat (flag .released ditulis oleh successCmd),
+      # picu workflow Deploy supaya build & attach APK ke Release. Pakai
+      # GITHUB_TOKEN default: workflow_dispatch via token ini TETAP memicu run
+      # (pengecualian aturan anti-loop), jadi tak perlu PAT scope actions.
+      - name: Trigger Deploy to attach APK
+        if: ${{ hashFiles('.released') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Rilis baru: $(cat .released) — memicu Deploy (build + attach APK)."
+          gh workflow run deploy-play-store.yml --ref main -f track=closed

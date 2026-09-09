@@ -10,7 +10,10 @@
     ],
     [
       "@semantic-release/exec",
-      { "prepareCmd": "bash scripts/set_pubspec_version.sh ${nextRelease.version}" }
+      {
+        "prepareCmd": "bash scripts/set_pubspec_version.sh ${nextRelease.version}",
+        "successCmd": "echo ${nextRelease.version} > .released"
+      }
     ],
     [
       "@semantic-release/git",
