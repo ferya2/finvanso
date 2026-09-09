@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/ferya2/finvanso/compare/v1.2.2...v1.3.0) (2026-09-09)
+
+
+### Features
+
+* **scalping-guard:** dynamic tier engine + MT5 auto-PnL + dashboard ([066a8ae](https://github.com/ferya2/finvanso/commit/066a8ae3ef6af3266cbba6f7449e08a6bd334306))
+
 ## [1.2.2](https://github.com/ferya2/finvanso/compare/v1.2.1...v1.2.2) (2026-09-01)
 
 
