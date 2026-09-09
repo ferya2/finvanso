@@ -2,6 +2,7 @@ package com.ryyarf.finvanso
 
 import com.ryyarf.finvanso.quickblock.BlockedAppsRepository
 import com.ryyarf.finvanso.quickblock.InstalledAppsHelper
+import com.ryyarf.finvanso.quickblock.Mt5BalanceReader
 import com.ryyarf.finvanso.quickblock.PermissionHelper
 // import com.ryyarf.finvanso.quickblock.QuickBlockForegroundService
 import com.ryyarf.finvanso.quickblock.ServiceHeartbeat
@@ -81,6 +82,10 @@ class MainActivity : FlutterActivity() {
                     "stopBlock" -> {
                         // Disabled for first release.
                         result.success(null)
+                    }
+                    "getBrokerBalance" -> {
+                        // Latest MT5 "Saldo" read by the accessibility service.
+                        result.success(Mt5BalanceReader.cachedBalance(applicationContext))
                     }
                     "getActiveSession" -> {
                         if (!BlockedAppsRepository.isActive(applicationContext)) {

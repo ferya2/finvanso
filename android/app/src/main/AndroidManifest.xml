@@ -58,7 +58,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Quick Block services disabled for first release (see permission note above).
+        <!-- Scalping Guard: AccessibilityService untuk baca "Saldo" MT5 (auto-PnL)
+             dan (nanti) auto-lock app trading. Build SIDELOAD — untuk rilis Play,
+             pindahkan blok ini ke flavor 'full'. BIND_ACCESSIBILITY_SERVICE
+             diberikan sistem saat user mengaktifkan layanan di Setelan Aksesibilitas. -->
         <service
             android:name=".quickblock.AppBlockerAccessibilityService"
             android:exported="false"
@@ -72,6 +75,8 @@
                 android:resource="@xml/quick_block_accessibility_service" />
         </service>
 
+        <!-- Foreground service untuk Quick Block penuh (auto-lock) — diaktifkan di
+             fase auto-lock; butuh FOREGROUND_SERVICE(_SPECIAL_USE) dideklarasikan.
         <service
             android:name=".quickblock.QuickBlockForegroundService"
             android:exported="false"

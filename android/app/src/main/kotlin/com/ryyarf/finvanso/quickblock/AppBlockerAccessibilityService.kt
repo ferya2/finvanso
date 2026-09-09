@@ -20,6 +20,7 @@ class AppBlockerAccessibilityService : AccessibilityService() {
 
     private var lastBlockedPackage: String? = null
     private var lastBlockedAt: Long = 0L
+    private var lastMt5ReadAt: Long = 0L
 
     private val handler = Handler(Looper.getMainLooper())
     private val poller = object : Runnable {
@@ -54,6 +55,22 @@ class AppBlockerAccessibilityService : AccessibilityService() {
 
         val packageName = event.packageName?.toString() ?: return
         Log.d(TAG, "accessibility event pkg=$packageName type=${event.eventType}")
+
+        // Scalping Guard auto-PnL: read MT5's on-screen "Saldo" (Balance) while
+        // MetaTrader is visible. Independent of any block session; debounced so
+        // constant price ticks don't cause a traversal storm.
+        if (packageName == Mt5BalanceReader.MT5_PACKAGE) {
+            val now = System.currentTimeMillis()
+            if (now - lastMt5ReadAt > 2500L) {
+                lastMt5ReadAt = now
+                try {
+                    Mt5BalanceReader.readFrom(applicationContext, rootInActiveWindow)
+                } catch (t: Throwable) {
+                    Log.w(TAG, "mt5 read error", t)
+                }
+            }
+        }
+
         evaluate(packageName)
         startPollingIfNeeded()
     }

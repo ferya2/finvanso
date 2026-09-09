@@ -10,6 +10,7 @@ import '../../../services/quick_block_service.dart';
 import 'app_picker_page.dart';
 import 'block_history_page.dart';
 import 'ios_guide_section.dart';
+import 'scalping_guard_page.dart';
 
 class QuickBlockPage extends StatefulWidget {
   const QuickBlockPage({super.key});
@@ -300,6 +301,8 @@ class _QuickBlockPageState extends State<QuickBlockPage>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    _buildScalpingGuardTile(textColor),
+                    const SizedBox(height: 20),
                     if (!_service.isSupported)
                       Platform.isIOS
                           ? const IosGuideSection()
@@ -537,6 +540,70 @@ class _QuickBlockPageState extends State<QuickBlockPage>
             ),
           ),
       ],
+    );
+  }
+
+  Widget _buildScalpingGuardTile(Color textColor) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(20),
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const ScalingGuardPage()),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [_primary, _secondary],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: _primary.withValues(alpha: 0.3),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(Icons.shield_moon_rounded,
+                  color: Colors.white, size: 24),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Scalping Guard',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'Tier scaling, target harian & auto-lock anti-FOMO',
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.arrow_forward_ios_rounded,
+                color: Colors.white70, size: 16),
+          ],
+        ),
+      ),
     );
   }
 
