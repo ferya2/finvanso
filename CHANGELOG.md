@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/ferya2/finvanso/compare/v1.3.0...v1.4.0) (2026-09-09)
+
+
+### Features
+
+* **scalping-guard:** email laporan PnL harian via mailto (gratis) ([04c0b67](https://github.com/ferya2/finvanso/commit/04c0b671c20dd8790d11f4f7095647dd527aec35))
+
 # [1.3.0](https://github.com/ferya2/finvanso/compare/v1.2.2...v1.3.0) (2026-09-09)
 
 
