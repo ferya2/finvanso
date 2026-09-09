@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/tier_plan.dart';
 import '../../../services/scaling_plan_service.dart';
@@ -64,6 +65,54 @@ class _ScalingGuardPageState extends State<ScalingGuardPage> {
   }
 
   String _rpSigned(num v) => v > 0 ? '+${_rp(v)}' : _rp(v);
+
+  // ---- Email daily PnL report (mailto: — free, no backend) ----------------
+  Future<void> _emailReport(ScalingStatus s) async {
+    final now = DateTime.now();
+    final date = '${now.year}-${now.month.toString().padLeft(2, '0')}-'
+        '${now.day.toString().padLeft(2, '0')}';
+    final t = s.activeTier;
+    final status = s.targetReached
+        ? 'TARGET TERCAPAI — stop trading'
+        : (s.lossLimitHit ? 'MAX LOSS KENA — stop trading' : 'Aman');
+
+    final subject = 'Laporan PnL Finvanso — $date';
+    final body = [
+      'Laporan Scalping Guard — $date',
+      '',
+      'Saldo Vault : ${_rp(s.balance)}',
+      'Tier aktif  : ${t?.label ?? "-"} (${t == null ? "-" : _lot(t.lotMultiplier)} lot)',
+      'Net PnL     : ${_rpSigned(s.dailyPnl)}',
+      'Target      : ${t == null ? "-" : _rp(t.dailyTarget)} '
+          '(${(s.targetProgress * 100).toStringAsFixed(0)}%, sisa ${_rp(s.remainingToTarget)})',
+      'Max loss    : ${t == null ? "-" : _rp(t.maxDailyLoss)} '
+          '(terpakai ${(s.lossUsed * 100).toStringAsFixed(0)}%, sisa ${_rp(s.remainingLossRoom)})',
+      'Status      : $status',
+      '',
+      '— dikirim dari Finvanso Scalping Guard',
+    ].join('\n');
+
+    final uri = Uri(
+      scheme: 'mailto',
+      query: [
+        'subject=${Uri.encodeComponent(subject)}',
+        'body=${Uri.encodeComponent(body)}',
+      ].join('&'),
+    );
+
+    try {
+      final ok = await launchUrl(uri);
+      if (!ok && mounted) _snack('Tidak ada aplikasi email di perangkat.');
+    } catch (_) {
+      if (mounted) _snack('Gagal membuka aplikasi email.');
+    }
+  }
+
+  void _snack(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating),
+    );
+  }
 
   // ---- Edit dialogs ------------------------------------------------------
   Future<void> _editNumber({
@@ -385,7 +434,20 @@ class _ScalingGuardPageState extends State<ScalingGuardPage> {
                   await _service.resetDailyPnl();
                   _load();
                 },
-                child: const Text('Reset PnL hari ini'),
+                child: const Text('Reset PnL'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: _primary,
+                    padding: const EdgeInsets.symmetric(vertical: 12)),
+                onPressed: () => _emailReport(s),
+                icon: const Icon(Icons.email_outlined,
+                    size: 16, color: Colors.white),
+                label: const Text('Email laporan',
+                    style: TextStyle(color: Colors.white)),
               ),
             ),
           ]),
