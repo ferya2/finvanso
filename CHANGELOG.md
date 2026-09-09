@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/ferya2/finvanso/compare/v1.4.0...v1.4.1) (2026-09-09)
+
+
+### Bug Fixes
+
+* **ci:** auto-trigger Deploy after each release to build & attach APK ([0e0a677](https://github.com/ferya2/finvanso/commit/0e0a6772d248048897913c9812125722d9a4b234))
+
 # [1.4.0](https://github.com/ferya2/finvanso/compare/v1.3.0...v1.4.0) (2026-09-09)
 
 
