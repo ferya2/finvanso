@@ -66,3 +66,7 @@ jobs:
           name: finvanso-apk-debug
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+          # Cuma buat uji install cepat setelah build. Tanpa baris ini GitHub
+          # menyimpannya 90 hari, dan APK 26 MB per run itu yang bikin kuota
+          # Actions storage habis. Tiga hari lebih dari cukup.
+          retention-days: 3
