@@ -134,10 +134,15 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: finvanso-signed-${{ github.ref_name }}
-          path: |
-            build/app/outputs/bundle/release/app-release.aab
-            build/app/outputs/flutter-apk/app-release.apk
+          # Cuma AAB. APK-nya sudah di-attach ke GitHub Release di step
+          # berikutnya, dan release asset tidak makan kuota storage — jadi
+          # menyimpannya dua kali cuma buang jatah.
+          path: build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
+          # Gunanya jaring pengaman kalau upload ke Play Console gagal dan
+          # perlu diulang manual. Seminggu cukup untuk itu; default 90 hari
+          # bikin tiap rilis menyangkut di kuota sampai tiga bulan.
+          retention-days: 7
 
       - name: Attach APK ke GitHub Release
         # Jalan di trigger tag v* (attach ke release tag itu) MAUPUN dispatch
