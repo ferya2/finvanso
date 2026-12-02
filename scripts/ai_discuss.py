@@ -147,6 +147,28 @@ def main():
     model = c.env("GROQ_MODEL", "openai/gpt-oss-120b")
     event_name = c.env("GITHUB_EVENT_NAME", required=True)
 
+    # Mode manual (escape hatch saat event GitHub telat/stuck diproses):
+    # jawab komentar @ai TERAKHIR (non-bot) di PR yang diberikan.
+    if event_name == "workflow_dispatch":
+        pr = c.env("PR_NUMBER", required=True)
+        comments = fetch_issue_comments(repo, pr, gh_token, limit=30)
+        target = None
+        for it in reversed(comments):
+            if not is_bot(it.get("user")) and MENTION.search(it.get("body", "")):
+                target = it
+                break
+        if not target:
+            print("Tidak ada komentar @ai yang perlu dijawab.")
+            return
+        question = strip_mention(target.get("body", ""))
+        diff = c.fetch_diff(repo, pr, gh_token)
+        history = history_text(comments)
+        print(f"[dispatch] Menjawab @ai terakhir di PR #{pr} ...")
+        answer = ask(model, groq_key, question, diff, history)
+        reply_issue(repo, pr, gh_token, answer + FOOTER)
+        print("Balasan terkirim.")
+        return
+
     event = load_event()
     comment = event.get("comment", {})
     body = comment.get("body", "")
