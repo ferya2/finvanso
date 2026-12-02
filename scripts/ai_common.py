@@ -122,7 +122,13 @@ def call_groq(messages, *, model, api_key, max_tokens=1500, json_mode=False):
     status, body = http(
         GROQ_API,
         method="POST",
-        headers={"Authorization": f"Bearer {api_key}"},
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            # WAJIB: tanpa User-Agent wajar, Cloudflare di depan Groq menolak
+            # request urllib (HTTP 403, error code 1010 — ban by browser signature).
+            "User-Agent": "finvanso-ai-bot",
+            "Accept": "application/json",
+        },
         data=payload,
     )
     if status != 200:
