@@ -17,10 +17,18 @@ name: AI PR Review
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  # Bisa dipicu manual untuk me-review ulang PR tertentu — berguna saat event
+  # pull_request telat/stuck diproses GitHub. Jalan dari branch default (main).
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Nomor PR yang mau di-review manual'
+        required: true
+        type: string
 
 # Batalin run lama kalau ada push baru ke PR yang sama (hemat kuota + rate limit).
 concurrency:
-  group: ai-pr-review-${{ github.event.pull_request.number }}
+  group: ai-pr-review-${{ github.event.pull_request.number || inputs.pr_number }}
   cancel-in-progress: true
 
 # Least privilege: cukup baca kode + nulis ke PR (buat posting review).
@@ -58,8 +66,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           # Model bisa diganti tanpa ubah kode — Groq suka deprecate model lama.
-          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'openai/gpt-oss-120b' }}
         run: python scripts/ai_review.py

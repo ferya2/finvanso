@@ -144,7 +144,7 @@ def main():
     repo = c.env("GITHUB_REPOSITORY", required=True)
     gh_token = c.env("GITHUB_TOKEN", required=True)
     groq_key = c.env("GROQ_API_KEY", required=True)
-    model = c.env("GROQ_MODEL", "llama-3.3-70b-versatile")
+    model = c.env("GROQ_MODEL", "openai/gpt-oss-120b")
     event_name = c.env("GITHUB_EVENT_NAME", required=True)
 
     event = load_event()

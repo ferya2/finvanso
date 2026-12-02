@@ -80,7 +80,7 @@ def compose_body(summary, overflow):
             "\n**Catatan tambahan (baris di luar diff):**\n" + "\n".join(overflow)
         )
     parts.append(
-        "\n---\n_Review dibantu AI (Llama 3.3 70B via Groq). Bersifat saran, "
+        "\n---\n_Review dibantu AI (via Groq). Bersifat saran, "
         "bukan pengganti SAST / review manusia._"
     )
     return "\n".join(parts)
@@ -114,7 +114,7 @@ def main():
     pr = c.env("PR_NUMBER", required=True)
     gh_token = c.env("GITHUB_TOKEN", required=True)
     groq_key = c.env("GROQ_API_KEY", required=True)
-    model = c.env("GROQ_MODEL", "llama-3.3-70b-versatile")
+    model = c.env("GROQ_MODEL", "openai/gpt-oss-120b")
 
     print(f"Mengambil diff PR #{pr} dari {repo} ...")
     diff = c.fetch_diff(repo, pr, gh_token)
