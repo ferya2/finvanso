@@ -1,0 +1,67 @@
+name: AI PR Discussion
+
+# 🤖 Bot diskusi dua arah di PR. Sebut `@ai` di komentar PR (umum atau inline
+# di thread diff) dengan pertanyaan/permintaan, bot balas pakai konteks diff +
+# riwayat komentar.
+#
+# CATATAN KEAMANAN:
+#  • Trigger issue_comment / pull_request_review_comment memang jalan dengan
+#    secrets walau PR dari fork. Tapi bot HANYA memposting komentar — tidak
+#    menjalankan kode apa pun dari isi komentar — dan prompt-nya dikeraskan
+#    terhadap injection (lihat ai_common.INJECTION_GUARD).
+#  • Anti-loop: job di-skip kalau pengirim komentar adalah Bot (balasan bot
+#    sendiri diposting sebagai github-actions[bot]).
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+concurrency:
+  group: ai-discuss-${{ github.event.comment.id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write          # untuk membalas komentar umum (issues/{n}/comments)
+
+jobs:
+  discuss:
+    # Hemat runner: cuma jalan kalau bukan dari bot DAN ada mention "@ai".
+    if: >-
+      github.event.comment.user.type != 'Bot' &&
+      contains(github.event.comment.body, '@ai')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Guard — pastikan GROQ_API_KEY tersedia
+        id: guard
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "GROQ_API_KEY tidak tersedia — skip."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run AI discussion bot
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
+        run: python scripts/ai_discuss.py

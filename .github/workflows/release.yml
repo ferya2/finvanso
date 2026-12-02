@@ -50,8 +50,13 @@ jobs:
       # picu workflow Deploy supaya build & attach APK ke Release. Pakai
       # GITHUB_TOKEN default: workflow_dispatch via token ini TETAP memicu run
       # (pengecualian aturan anti-loop), jadi tak perlu PAT scope actions.
+      # ⏸️ SEMENTARA DINONAKTIFKAN — deploy ke Play Store di-hide dulu.
+      # Workflow deploy-play-store.yml di-rename jadi *.disabled, jadi step ini
+      # tidak boleh jalan (gh workflow run akan gagal cari workflow-nya).
+      # Re-enable nanti: balikin nama file deploy-play-store.yml + ganti
+      # `if: false` di bawah kembali ke `if: ${{ hashFiles('.released') != '' }}`.
       - name: Trigger Deploy to attach APK
-        if: ${{ hashFiles('.released') != '' }}
+        if: false
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

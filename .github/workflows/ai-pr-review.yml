@@ -1,0 +1,65 @@
+name: AI PR Review
+
+# 🤖 AI-assisted Pull Request reviewer (mobile AppSec + code audit).
+# Tiap PR dibuka/di-update, bot ambil diff-nya, kirim ke Groq (Llama 3.3 70B),
+# lalu posting 1 PR Review (event=COMMENT) berisi temuan high-confidence.
+#
+# CATATAN KEAMANAN (penting, ini yang dipamerin di porto):
+#  • Pakai trigger `pull_request` — BUKAN `pull_request_target`.
+#    `pull_request_target` menjalankan workflow DENGAN akses secrets sambil
+#    memegang kode dari fork orang lain → bisa bocorin GROQ_API_KEY. Bahaya.
+#  • Konsekuensinya: PR dari FORK luar dapat GITHUB_TOKEN read-only dan TIDAK
+#    dikasih secrets. Jadi review-with-AI cuma jalan untuk PR dari branch di
+#    repo ini sendiri (alur kerja normal: bikin branch → PR). Ini DISENGAJA.
+#  • Bot tidak pernah APPROVE / REQUEST_CHANGES — cuma COMMENT. Jadi kalaupun
+#    ada prompt-injection di diff, bot nggak punya wewenang nge-gate PR.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# Batalin run lama kalau ada push baru ke PR yang sama (hemat kuota + rate limit).
+concurrency:
+  group: ai-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+# Least privilege: cukup baca kode + nulis ke PR (buat posting review).
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Skip rapi kalau secret nggak ada (mis. PR dari fork luar) — bukan error.
+      - name: Guard — pastikan GROQ_API_KEY tersedia
+        id: guard
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "GROQ_API_KEY tidak tersedia (kemungkinan PR dari fork). Skip review."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run AI reviewer
+        if: steps.guard.outputs.skip == 'false'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # Model bisa diganti tanpa ubah kode — Groq suka deprecate model lama.
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
+        run: python scripts/ai_review.py

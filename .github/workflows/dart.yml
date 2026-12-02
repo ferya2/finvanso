@@ -8,8 +8,10 @@ name: Dart
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  # ⏸️ Trigger PR dinonaktifkan sementara untuk hemat kuota: build Android ~10
+  # menit tidak perlu jalan tiap PR saat iterasi bot AI. Re-enable: buka komentar.
+  # pull_request:
+  #   branches: [ "main" ]
   workflow_dispatch:   # bisa dijalankan manual dari tab Actions
 
 jobs:
