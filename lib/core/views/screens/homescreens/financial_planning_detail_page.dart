@@ -24,6 +24,10 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
   late double _current;
   late List<Map<String, dynamic>> _transactions;
 
+  // Aksen per-goal dari caller; fallback indigo kalau list kosong (hindari RangeError).
+  Color get _accent =>
+      widget.gradient.isNotEmpty ? widget.gradient[0] : const Color(0xFF6366F1);
+
   @override
   void initState() {
     super.initState();
@@ -50,7 +54,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
           SliverAppBar(
             expandedHeight: 280,
             pinned: true,
-            backgroundColor: widget.gradient[0],
+            backgroundColor: _accent,
             leading: IconButton(
               icon: Container(
                 padding: const EdgeInsets.all(8),
@@ -78,11 +82,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: widget.gradient,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: _accent,
                 ),
                 child: SafeArea(
                   child: Column(
@@ -105,7 +105,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 22,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -136,7 +136,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
@@ -162,7 +162,6 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                           label: 'Terkumpul',
                           value: 'Rp ${_formatNumber(_current.toInt())}',
                           icon: Icons.account_balance_wallet_rounded,
-                          color: const Color(0xFF10B981),
                           isDark: isDark,
                           cardColor: cardColor,
                           textColor: textColor,
@@ -175,7 +174,6 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                           label: 'Sisa Target',
                           value: 'Rp ${_formatNumber(remaining.toInt())}',
                           icon: Icons.flag_rounded,
-                          color: const Color(0xFFF59E0B),
                           isDark: isDark,
                           cardColor: cardColor,
                           textColor: textColor,
@@ -192,7 +190,6 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                           label: 'Estimasi Selesai',
                           value: _getEstimatedCompletion(_current, widget.target, widget.title),
                           icon: Icons.calendar_month_rounded,
-                          color: widget.gradient[0],
                           isDark: isDark,
                           cardColor: cardColor,
                           textColor: textColor,
@@ -205,7 +202,6 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                           label: 'Rata-rata/Bulan',
                           value: 'Rp ${_formatNumber(_getMonthlyAverage(widget.title))}',
                           icon: Icons.trending_up_rounded,
-                          color: widget.gradient[1],
                           isDark: isDark,
                           cardColor: cardColor,
                           textColor: textColor,
@@ -219,17 +215,10 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          widget.gradient[0].withValues(alpha: 0.15),
-                          widget.gradient[1].withValues(alpha: 0.05),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: cardColor,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: widget.gradient[0].withValues(alpha: 0.3),
+                        color: textColor.withValues(alpha: 0.08),
                       ),
                     ),
                     child: Row(
@@ -237,10 +226,10 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: widget.gradient[0].withValues(alpha: 0.2),
+                            color: textColor.withValues(alpha: 0.06),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Icon(Icons.lightbulb_outline_rounded, color: widget.gradient[0], size: 22),
+                          child: Icon(Icons.lightbulb_outline_rounded, color: textColor.withValues(alpha: 0.7), size: 22),
                         ),
                         const SizedBox(width: 14),
                         Expanded(
@@ -250,7 +239,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                               Text(
                                 'Tips',
                                 style: TextStyle(
-                                  color: widget.gradient[0],
+                                  color: subtextColor,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -280,7 +269,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                         style: TextStyle(
                           color: textColor,
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
@@ -378,7 +367,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
       // Floating Action Button
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddDepositDialog(context, isDark, textColor, subtextColor, cardColor),
-        backgroundColor: widget.gradient[0],
+        backgroundColor: _accent,
         icon: const Icon(Icons.add_rounded, color: Colors.white),
         label: const Text(
           'Tambah Setoran',
@@ -396,7 +385,6 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
     required String label,
     required String value,
     required IconData icon,
-    required Color color,
     required bool isDark,
     required Color cardColor,
     required Color textColor,
@@ -421,10 +409,10 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
+              color: textColor.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, color: color, size: 20),
+            child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 20),
           ),
           const SizedBox(height: 12),
           Text(
@@ -440,7 +428,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
             style: TextStyle(
               color: textColor,
               fontSize: 15,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
@@ -500,14 +488,14 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                                 style: TextStyle(
                                   color: textColor,
                                   fontSize: 20,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 widget.title,
                                 style: TextStyle(
-                                  color: widget.gradient[0],
+                                  color: _accent,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -550,9 +538,9 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                               child: Text(
                                 'Rp',
                                 style: TextStyle(
-                                  color: widget.gradient[0],
+                                  color: _accent,
                                   fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
@@ -580,13 +568,13 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                                       color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF5F5F7),
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
-                                        color: widget.gradient[0].withValues(alpha: 0.3),
+                                        color: _accent.withValues(alpha: 0.3),
                                       ),
                                     ),
                                     child: Text(
                                       'Rp ${_formatNumber(amount)}',
                                       style: TextStyle(
-                                        color: widget.gradient[0],
+                                        color: _accent,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -664,7 +652,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: widget.gradient[0],
+                            backgroundColor: _accent,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
@@ -718,10 +706,10 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
               leading: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+                  color: textColor.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.edit_rounded, color: Color(0xFF6366F1), size: 20),
+                child: Icon(Icons.edit_rounded, color: textColor.withValues(alpha: 0.7), size: 20),
               ),
               title: Text('Edit Target', style: TextStyle(color: textColor, fontWeight: FontWeight.w500)),
               subtitle: Text('Ubah target atau nama', style: TextStyle(color: subtextColor, fontSize: 12)),
@@ -775,7 +763,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
               const SizedBox(height: 20),
               Text(
                 'Hapus Perencanaan?',
-                style: TextStyle(color: textColor, fontSize: 20, fontWeight: FontWeight.bold),
+                style: TextStyle(color: textColor, fontSize: 20, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 12),
               Text(
@@ -871,7 +859,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
     final monthlyAvg = _getMonthlyAverage(title);
     if (monthlyAvg <= 0) return '-';
     final monthsLeft = (remaining / monthlyAvg).ceil();
-    if (monthsLeft <= 0) return 'Selesai!';
+    if (monthsLeft <= 0) return 'Selesai';
     if (monthsLeft == 1) return '1 bulan lagi';
     if (monthsLeft < 12) return '$monthsLeft bulan lagi';
     final years = monthsLeft ~/ 12;

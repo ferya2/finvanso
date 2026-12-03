@@ -152,7 +152,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
           style: TextStyle(
             color: textColor,
             fontSize: 20,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         centerTitle: true,
@@ -170,19 +170,8 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
             margin: const EdgeInsets.all(20),
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              color: const Color(0xFF6366F1),
               borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
             ),
             child: Column(
               children: [
@@ -243,7 +232,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -261,7 +250,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -282,7 +271,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                   style: TextStyle(
                     color: textColor,
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 Text(
@@ -351,7 +340,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 13,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -511,10 +500,10 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.15),
+                    color: textColor.withValues(alpha: 0.06),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(icon, color: color, size: 24),
+                  child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 24),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -579,7 +568,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                 value: progress,
                 backgroundColor: isDark ? Colors.grey[800] : Colors.grey[300],
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  isOverBudget ? const Color(0xFFEF4444) : color,
+                  isOverBudget ? const Color(0xFFEF4444) : const Color(0xFF6366F1),
                 ),
                 minHeight: 6,
               ),
@@ -639,10 +628,10 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                       Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: color.withValues(alpha: 0.15),
+                          color: textColor.withValues(alpha: 0.06),
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: Icon(icon, color: color, size: 28),
+                        child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 28),
                       ),
                       const SizedBox(width: 14),
                       Expanded(
@@ -654,7 +643,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                               style: TextStyle(
                                 color: textColor,
                                 fontSize: 20,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -685,7 +674,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildSummaryItem('Terpakai', 'Rp ${_formatNumber(spent.toInt())}', color, textColor),
+                        _buildSummaryItem('Terpakai', 'Rp ${_formatNumber(spent.toInt())}', textColor, textColor),
                         Container(width: 1, height: 40, color: subtextColor?.withValues(alpha: 0.2)),
                         _buildSummaryItem('Budget', 'Rp ${_formatNumber(budget.toInt())}', const Color(0xFF6366F1), textColor),
                         Container(width: 1, height: 40, color: subtextColor?.withValues(alpha: 0.2)),
@@ -704,7 +693,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                     style: TextStyle(
                       color: textColor,
                       fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
@@ -729,10 +718,10 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: color.withValues(alpha: 0.15),
+                            color: textColor.withValues(alpha: 0.06),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Icon(tx['icon'] as IconData, color: color, size: 20),
+                          child: Icon(tx['icon'] as IconData, color: textColor.withValues(alpha: 0.7), size: 20),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -794,7 +783,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
           style: TextStyle(
             color: color,
             fontSize: 14,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
@@ -852,7 +841,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                       style: TextStyle(
                         color: textColor,
                         fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     IconButton(
@@ -873,17 +862,10 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                (selectedCategory!['color'] as Color).withValues(alpha: 0.2),
-                                (selectedCategory!['color'] as Color).withValues(alpha: 0.1),
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
+                            color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF5F5F7),
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: (selectedCategory!['color'] as Color).withValues(alpha: 0.3),
+                              color: const Color(0xFF6366F1).withValues(alpha: 0.3),
                             ),
                           ),
                           child: Row(
@@ -891,7 +873,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: selectedCategory!['color'] as Color,
+                                  color: const Color(0xFF6366F1),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Icon(
@@ -968,13 +950,13 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                               duration: const Duration(milliseconds: 200),
                               decoration: BoxDecoration(
                                 color: isSelected
-                                    ? (category['color'] as Color).withValues(alpha: 0.2)
+                                    ? const Color(0xFF6366F1).withValues(alpha: 0.12)
                                     : isAlreadyUsed
                                         ? (isDark ? Colors.grey[900] : Colors.grey[200])
                                         : (isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF5F5F7)),
                                 borderRadius: BorderRadius.circular(14),
                                 border: isSelected
-                                    ? Border.all(color: category['color'] as Color, width: 2)
+                                    ? Border.all(color: const Color(0xFF6366F1), width: 2)
                                     : null,
                               ),
                               child: Column(
@@ -985,14 +967,14 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                                     decoration: BoxDecoration(
                                       color: isAlreadyUsed
                                           ? Colors.grey.withValues(alpha: 0.3)
-                                          : (category['color'] as Color).withValues(alpha: 0.15),
+                                          : textColor.withValues(alpha: 0.06),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Icon(
                                       category['icon'] as IconData,
                                       color: isAlreadyUsed
                                           ? Colors.grey
-                                          : category['color'] as Color,
+                                          : textColor.withValues(alpha: 0.7),
                                       size: 22,
                                     ),
                                   ),
@@ -1057,7 +1039,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                                 style: TextStyle(
                                   color: const Color(0xFF6366F1),
                                   fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
@@ -1233,7 +1215,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                         style: TextStyle(
                           color: textColor,
                           fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       IconButton(
@@ -1247,17 +1229,10 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          (category['color'] as Color).withValues(alpha: 0.2),
-                          (category['color'] as Color).withValues(alpha: 0.1),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
+                      color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF5F5F7),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: (category['color'] as Color).withValues(alpha: 0.3),
+                        color: const Color(0xFF6366F1).withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -1265,7 +1240,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: category['color'] as Color,
+                            color: const Color(0xFF6366F1),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Icon(
@@ -1333,7 +1308,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                             style: TextStyle(
                               color: const Color(0xFF6366F1),
                               fontSize: 18,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -1489,7 +1464,7 @@ class _MonthlyBudgetPageState extends State<MonthlyBudgetPage> {
                 style: TextStyle(
                   color: textColor,
                   fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 12),
