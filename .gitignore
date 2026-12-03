@@ -50,3 +50,7 @@ package-lock.json
 
 # Flag transient dari successCmd semantic-release (penanda "rilis baru dibuat")
 .released
+
+# Build artifacts yang sempat ter-commit — jangan di-track lagi
+/android/build/
+/dist/
