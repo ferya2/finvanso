@@ -41,7 +41,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.comment.user.type != 'Bot' &&
-       contains(github.event.comment.body, '@ai'))
+       contains(github.event.comment.body, '@ai_finvanso'))
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

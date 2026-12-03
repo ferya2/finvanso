@@ -23,11 +23,14 @@ import sys
 
 import ai_common as c
 
-MENTION = re.compile(r"@ai\b", re.IGNORECASE)
+# Pakai @ai_finvanso (bukan @ai): "ai" adalah user GitHub asli yang akan ke-ping.
+# Underscore juga bukan karakter username GitHub yang valid, jadi mention ini
+# dijamin tidak pernah nge-notify akun siapa pun.
+MENTION = re.compile(r"@ai_finvanso\b", re.IGNORECASE)
 
 SYSTEM_PROMPT = """\
 Kamu asisten engineer untuk review Pull Request aplikasi mobile Flutter/Dart.
-Seorang developer menyebutmu dengan "@ai" di PR dan mengajukan pertanyaan atau
+Seorang developer menyebutmu dengan "@ai_finvanso" di PR dan mengajukan pertanyaan atau
 minta penjelasan/refactor. Jawab berdasarkan DIFF PR dan riwayat komentar yang
 diberikan.
 

@@ -19,7 +19,7 @@ dua arah langsung di dalam thread PR.
 - **Fokus AppSec mobile.** System prompt diarahkan ke kerentanan khas mobile:
   API key/token hardcoded, penyimpanan lokal tak aman, deep link tak divalidasi,
   leak controller/stream, `BuildContext` lintas async gap, rebuild mahal.
-- **Diskusi `@ai` dua arah.** Sebut `@ai` di komentar PR (umum maupun inline di
+- **Diskusi `@ai_finvanso` dua arah.** Sebut `@ai_finvanso` di komentar PR (umum maupun inline di
   thread diff) dengan pertanyaan atau permintaan refactor — bot menjawab
   kontekstual memakai diff PR + riwayat komentar.
 - **Zero infrastruktur & gratis.** Jalan penuh di runner GitHub Actions dengan
@@ -35,14 +35,14 @@ dua arah langsung di dalam thread PR.
  ┌────────────┐   PR dibuka /   ┌──────────────────┐   diff +   ┌──────────────┐
  │  buka PR / │──  di-update ──▶│  ai-pr-review    │── prompt ─▶│  Llama 3.3   │
  │  komentar  │                 │  ai-discuss      │◀─ jawaban ─│  70B (JSON)  │
- │   @ai      │◀── review /  ───│  (python stdlib) │            └──────────────┘
+ │   @ai_finvanso      │◀── review /  ───│  (python stdlib) │            └──────────────┘
  └────────────┘    balasan      └──────────────────┘
 ```
 
 | Workflow | Trigger | Aksi |
 |---|---|---|
 | [`ai-pr-review.yml`](../.github/workflows/ai-pr-review.yml) | `pull_request` (opened/synchronize/reopened) | Review terstruktur + inline comment |
-| [`ai-discuss.yml`](../.github/workflows/ai-discuss.yml) | `issue_comment`, `pull_request_review_comment` | Balas mention `@ai` |
+| [`ai-discuss.yml`](../.github/workflows/ai-discuss.yml) | `issue_comment`, `pull_request_review_comment` | Balas mention `@ai_finvanso` |
 
 | Script | Peran |
 |---|---|
@@ -94,12 +94,12 @@ Tidak ada langkah lain — tidak ada server, tidak ada `pip install`.
 
 - **Review otomatis:** buka PR, atau push commit baru ke branch PR. Bot
   mem-posting review dalam beberapa detik.
-- **Tanya / diskusi:** balas di PR sambil menyebut `@ai`, contoh:
-  - Di komentar umum: `@ai kenapa perubahan di auth_service ini berisiko?`
-  - Di thread inline (tombol *Reply* pada komentar di baris diff): `@ai kasih
+- **Tanya / diskusi:** balas di PR sambil menyebut `@ai_finvanso`, contoh:
+  - Di komentar umum: `@ai_finvanso kenapa perubahan di auth_service ini berisiko?`
+  - Di thread inline (tombol *Reply* pada komentar di baris diff): `@ai_finvanso kasih
     versi yang pakai mounted check dong`
 
-> Mention yang dipakai adalah `@ai` (huruf kecil).
+> Mention yang dipakai adalah `@ai_finvanso` (huruf kecil).
 
 ---
 
@@ -107,7 +107,7 @@ Tidak ada langkah lain — tidak ada server, tidak ada `pip install`.
 
 - [x] Fase 1 — MVP review (1 komentar ringkas)
 - [x] Fase 2 — review terstruktur + inline comment per baris
-- [x] Fase 3 — diskusi `@ai` (komentar umum + thread inline)
+- [x] Fase 3 — diskusi `@ai_finvanso` (komentar umum + thread inline)
 - [x] Fase 4 — dokumentasi + hardening keamanan
 - [ ] Lanjutan — dukungan fork via workflow terpisah bertoken minimal; dedup
       review antar-run; ringkasan severity di PR summary.
