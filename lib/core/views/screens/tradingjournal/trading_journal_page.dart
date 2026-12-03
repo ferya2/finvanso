@@ -156,7 +156,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         centerTitle: true,
@@ -368,14 +368,14 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
                 style: TextStyle(
                   color: textColor,
                   fontSize: 15,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               const Spacer(),
               if (summary.targetHit)
                 _pill('Target Hit', const Color(0xFF10B981))
               else if (summary.maxLossExceeded)
-                _pill('Max Loss!', const Color(0xFFEF4444)),
+                _pill('Max loss', const Color(0xFFEF4444)),
             ],
           ),
           const SizedBox(height: 16),
@@ -384,7 +384,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
             style: TextStyle(
               color: profitColor,
               fontSize: 28,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
           Text(
@@ -486,7 +486,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
           style: TextStyle(
             color: textColor,
             fontSize: 15,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 2),
@@ -502,19 +502,8 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: const Color(0xFF6366F1),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
       ),
       child: Column(
         children: [
@@ -526,7 +515,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               Container(
@@ -547,21 +536,21 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
             children: [
               Expanded(
                 child: _buildStatItem('Win Rate', '${winRate.toStringAsFixed(1)}%',
-                    winRate >= 50 ? Colors.greenAccent : Colors.redAccent),
+                    winRate >= 50 ? const Color(0xFF34D399) : const Color(0xFFF87171)),
               ),
               Container(width: 1, height: 40, color: Colors.white.withValues(alpha: 0.2)),
               Expanded(
-                child: _buildStatItem('Wins', '${_stats['wins'] ?? 0}', Colors.greenAccent),
+                child: _buildStatItem('Wins', '${_stats['wins'] ?? 0}', const Color(0xFF34D399)),
               ),
               Container(width: 1, height: 40, color: Colors.white.withValues(alpha: 0.2)),
               Expanded(
-                child: _buildStatItem('Losses', '${_stats['losses'] ?? 0}', Colors.redAccent),
+                child: _buildStatItem('Losses', '${_stats['losses'] ?? 0}', const Color(0xFFF87171)),
               ),
               Container(width: 1, height: 40, color: Colors.white.withValues(alpha: 0.2)),
               Expanded(
                 child: _buildStatItem(
                     'Total R', '${totalR >= 0 ? '+' : ''}${totalR.toStringAsFixed(2)}R',
-                    totalR >= 0 ? Colors.greenAccent : Colors.redAccent),
+                    totalR >= 0 ? const Color(0xFF34D399) : const Color(0xFFF87171)),
               ),
             ],
           ),
@@ -578,7 +567,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
           style: TextStyle(
             color: valueColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 4),
@@ -680,7 +669,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
                           style: TextStyle(
                             color: journal.tradeType == 'buy' ? const Color(0xFF10B981) : const Color(0xFFEF4444),
                             fontSize: 9,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ),
@@ -699,7 +688,7 @@ class _TradingJournalPageState extends State<TradingJournalPage> {
                             style: TextStyle(
                               color: textColor,
                               fontSize: 16,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                           const SizedBox(width: 8),

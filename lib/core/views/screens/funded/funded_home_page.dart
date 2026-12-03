@@ -72,7 +72,7 @@ class _FundedHomePageState extends State<FundedHomePage> {
         elevation: 0,
         iconTheme: IconThemeData(color: textColor),
         title: Text('Funded Traders',
-            style: TextStyle(color: textColor, fontWeight: FontWeight.bold)),
+            style: TextStyle(color: textColor, fontWeight: FontWeight.w600)),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _newAccount,
@@ -127,7 +127,7 @@ class _FundedHomePageState extends State<FundedHomePage> {
           children: [
             Text(value,
                 style: TextStyle(
-                    color: color, fontWeight: FontWeight.bold, fontSize: 16)),
+                    color: color, fontWeight: FontWeight.w600, fontSize: 16)),
             const SizedBox(height: 2),
             Text(label,
                 textAlign: TextAlign.center,
@@ -165,7 +165,7 @@ class _FundedHomePageState extends State<FundedHomePage> {
                 child: Text(d.account.challenge.firmShort,
                     style: TextStyle(
                         color: accent,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         fontSize: 12)),
               ),
             ),
@@ -179,7 +179,7 @@ class _FundedHomePageState extends State<FundedHomePage> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                           color: Fx.text(isDark),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 15)),
                   Text(
                       '${d.account.challenge.displayName} • ${Fx.usd(d.account.challenge.accountSize)}',
@@ -208,7 +208,7 @@ class _FundedHomePageState extends State<FundedHomePage> {
                   Text(Fx.usd(d.currentBalance),
                       style: TextStyle(
                           color: Fx.text(isDark),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           fontSize: 18)),
                 ],
               ),
@@ -248,7 +248,7 @@ class _FundedHomePageState extends State<FundedHomePage> {
               style: TextStyle(
                   color: Fx.text(isDark),
                   fontSize: 18,
-                  fontWeight: FontWeight.bold)),
+                  fontWeight: FontWeight.w600)),
         ),
         const SizedBox(height: 8),
         Padding(

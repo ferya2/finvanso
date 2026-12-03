@@ -146,7 +146,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
           style: TextStyle(
             color: textColor,
             fontSize: 28,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
@@ -180,19 +180,8 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        color: const Color(0xFF6366F1),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         children: [
@@ -212,7 +201,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
                 letter,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   fontSize: 28,
                 ),
               ),
@@ -226,7 +215,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
             style: const TextStyle(
               color: Colors.white,
               fontSize: 22,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 4),
@@ -263,7 +252,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
                     style: TextStyle(
                       color: loggedIn ? Colors.white : const Color(0xFF6366F1),
                       fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
@@ -284,7 +273,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 16),
@@ -366,12 +355,12 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+              color: textColor.withValues(alpha: 0.06),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.dark_mode_outlined,
-              color: Color(0xFF6366F1),
+              color: textColor.withValues(alpha: 0.7),
               size: 22,
             ),
           ),
@@ -422,7 +411,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 16),
@@ -518,10 +507,10 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+                color: textColor.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: const Color(0xFF6366F1), size: 22),
+              child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 22),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -592,11 +581,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
                 width: 60,
                 height: 60,
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: const Color(0xFF6366F1),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Icon(
@@ -611,7 +596,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
                 style: TextStyle(
                   color: textColor,
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 4),
@@ -700,7 +685,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
               style: TextStyle(
                 color: textColor,
                 fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 24),
@@ -763,10 +748,10 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+                color: textColor.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: const Color(0xFF6366F1), size: 22),
+              child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 22),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -847,7 +832,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
               style: TextStyle(
                 color: textColor,
                 fontSize: 20,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 8),
@@ -933,7 +918,7 @@ class _ProfilePageState extends State<ProfilePage> with TickerProviderStateMixin
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         content: Text(

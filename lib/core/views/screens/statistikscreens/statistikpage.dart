@@ -121,7 +121,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
               style: TextStyle(
                 color: textColor,
                 fontSize: 28,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 4),
@@ -258,7 +258,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
             style: TextStyle(
               color: textColor,
               fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 6),
@@ -307,7 +307,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 style: TextStyle(
                   color: textColor,
                   fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               _buildTabSelector(isDark, textColor, subtextColor),
@@ -393,11 +393,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
           width: 32,
           height: 140 * value,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-              begin: Alignment.bottomCenter,
-              end: Alignment.topCenter,
-            ),
+            color: const Color(0xFF6366F1),
             borderRadius: BorderRadius.circular(8),
           ),
         ),
@@ -445,7 +441,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 16),
@@ -482,7 +478,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                           style: TextStyle(
                             color: textColor,
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         Text(
@@ -503,7 +499,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Makanan & Minuman',
                 amount: 'Rp 850.000',
                 percentage: 40,
-                color: const Color(0xFFFF9500),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -514,7 +509,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Transportasi',
                 amount: 'Rp 400.000',
                 percentage: 19,
-                color: const Color(0xFF34C759),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -525,7 +519,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Belanja',
                 amount: 'Rp 600.000',
                 percentage: 28,
-                color: const Color(0xFF6366F1),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -536,7 +529,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Lainnya',
                 amount: 'Rp 300.000',
                 percentage: 13,
-                color: const Color(0xFF8E8E93),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -553,7 +545,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
     required String title,
     required String amount,
     required int percentage,
-    required Color color,
     required bool isDark,
     required Color textColor,
     required Color? subtextColor,
@@ -563,10 +554,10 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.15),
+            color: textColor.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(icon, color: color, size: 20),
+          child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 20),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -587,7 +578,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 child: LinearProgressIndicator(
                   value: percentage / 100,
                   backgroundColor: isDark ? Colors.grey[800] : Colors.grey[300],
-                  valueColor: AlwaysStoppedAnimation<Color>(color),
+                  valueColor: AlwaysStoppedAnimation<Color>(textColor.withValues(alpha: 0.25)),
                   minHeight: 4,
                 ),
               ),
@@ -628,7 +619,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 16),
@@ -652,7 +643,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Tingkat Tabungan',
                 value: '58%',
                 subtitle: 'Dari target 60%',
-                color: const Color(0xFF10B981),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -665,7 +655,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Rasio Utang',
                 value: '15%',
                 subtitle: 'Sehat (di bawah 30%)',
-                color: const Color(0xFF6366F1),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -678,7 +667,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
                 title: 'Pertumbuhan Aset',
                 value: '+8.5%',
                 subtitle: 'Bulan ini',
-                color: const Color(0xFFFF9500),
                 isDark: isDark,
                 textColor: textColor,
                 subtextColor: subtextColor,
@@ -695,7 +683,6 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
     required String title,
     required String value,
     required String subtitle,
-    required Color color,
     required bool isDark,
     required Color textColor,
     required Color? subtextColor,
@@ -705,10 +692,10 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.15),
+            color: textColor.withValues(alpha: 0.06),
             borderRadius: BorderRadius.circular(14),
           ),
-          child: Icon(icon, color: color, size: 24),
+          child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 24),
         ),
         const SizedBox(width: 14),
         Expanded(
@@ -737,9 +724,9 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
         Text(
           value,
           style: TextStyle(
-            color: color,
+            color: textColor,
             fontSize: 20,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
@@ -774,7 +761,7 @@ class _StatistikPageState extends State<StatistikPage> with TickerProviderStateM
               style: TextStyle(
                 color: textColor,
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 20),
@@ -816,10 +803,10 @@ class _PieChartPainter extends CustomPainter {
 
     // Draw segments
     final segments = [
-      (0.40, const Color(0xFFFF9500)), // Makanan 40%
-      (0.19, const Color(0xFF34C759)), // Transport 19%
-      (0.28, const Color(0xFF6366F1)), // Belanja 28%
-      (0.13, const Color(0xFF8E8E93)), // Lainnya 13%
+      (0.40, const Color(0xFF6366F1)), // Makanan 40% — kategori terbesar (aksen)
+      (0.19, const Color(0xFF9CA3AF)), // Transport 19%
+      (0.28, const Color(0xFF6B7280)), // Belanja 28%
+      (0.13, const Color(0xFF4B5563)), // Lainnya 13%
     ];
 
     double startAngle = -90 * (3.14159 / 180);
