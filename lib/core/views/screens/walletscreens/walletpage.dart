@@ -135,7 +135,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               style: TextStyle(
                 color: textColor,
                 fontSize: 28,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 4),
@@ -169,19 +169,8 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        color: const Color(0xFF6366F1),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +210,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             style: TextStyle(
               color: Colors.white,
               fontSize: 32,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
               letterSpacing: -1,
             ),
           ),
@@ -306,7 +295,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               style: TextStyle(
                 color: textColor,
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             TextButton(
@@ -370,9 +359,9 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: gradientColors[0].withValues(alpha: 0.3),
-              blurRadius: 15,
-              offset: const Offset(0, 8),
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 12,
+              offset: const Offset(0, 6),
             ),
           ],
         ),
@@ -393,7 +382,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -415,7 +404,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 24,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: 12),
@@ -464,7 +453,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               style: TextStyle(
                 color: textColor,
                 fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
               ),
             ),
             TextButton(
@@ -566,7 +555,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             style: const TextStyle(
               color: Colors.white,
               fontSize: 20,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 12),
@@ -613,7 +602,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         const SizedBox(height: 16),
@@ -623,7 +612,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               child: _buildQuickAction(
                 icon: Icons.send_rounded,
                 label: 'Transfer',
-                color: const Color(0xFF6366F1),
                 isDark: isDark,
                 cardColor: cardColor,
                 textColor: textColor,
@@ -634,7 +622,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               child: _buildQuickAction(
                 icon: Icons.qr_code_scanner_rounded,
                 label: 'Scan QR',
-                color: const Color(0xFF10B981),
                 isDark: isDark,
                 cardColor: cardColor,
                 textColor: textColor,
@@ -645,7 +632,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               child: _buildQuickAction(
                 icon: Icons.receipt_long_rounded,
                 label: 'Tagihan',
-                color: const Color(0xFFFF9500),
                 isDark: isDark,
                 cardColor: cardColor,
                 textColor: textColor,
@@ -656,7 +642,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
               child: _buildQuickAction(
                 icon: Icons.more_horiz_rounded,
                 label: 'Lainnya',
-                color: const Color(0xFF8E8E93),
                 isDark: isDark,
                 cardColor: cardColor,
                 textColor: textColor,
@@ -671,7 +656,6 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
   Widget _buildQuickAction({
     required IconData icon,
     required String label,
-    required Color color,
     required bool isDark,
     required Color cardColor,
     required Color textColor,
@@ -696,10 +680,10 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(14),
+                color: textColor.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: color, size: 24),
+              child: Icon(icon, color: textColor.withValues(alpha: 0.7), size: 22),
             ),
             const SizedBox(height: 8),
             Text(
@@ -756,7 +740,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                         style: TextStyle(
                           color: textColor,
                           fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       IconButton(
@@ -780,7 +764,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                         const SizedBox(height: 12),
                         Text(accountNumber, style: const TextStyle(color: Colors.white70, fontSize: 14)),
                         const SizedBox(height: 8),
-                        Text(balance, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                        Text(balance, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w600)),
                       ],
                     ),
                   ),
@@ -790,7 +774,7 @@ class _WalletPageState extends State<WalletPage> with TickerProviderStateMixin {
                     style: TextStyle(
                       color: textColor,
                       fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
