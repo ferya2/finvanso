@@ -1,7 +1,8 @@
 # 🤖 AI PR Reviewer & Discussion Bot
 
 Asisten **CI/CD code & AppSec review** tanpa server, dibangun di atas **GitHub
-Actions** + **Groq API (Llama 3.3 70B)**. Mengaudit Pull Request aplikasi mobile
+Actions** + **Groq API** (default model `openai/gpt-oss-120b`, bisa diganti).
+Mengaudit Pull Request aplikasi mobile
 (Flutter/Dart, Kotlin, Swift, React Native) untuk bug logika, anti-pattern
 state-management, dan risiko OWASP Mobile — sekaligus mendukung diskusi teknis
 dua arah langsung di dalam thread PR.
@@ -31,18 +32,19 @@ dua arah langsung di dalam thread PR.
 ## 🏗️ Arsitektur
 
 ```text
-   Developer                      GitHub Actions                 Groq Cloud
- ┌────────────┐   PR dibuka /   ┌──────────────────┐   diff +   ┌──────────────┐
- │  buka PR / │──  di-update ──▶│  ai-pr-review    │── prompt ─▶│  Llama 3.3   │
- │  komentar  │                 │  ai-discuss      │◀─ jawaban ─│  70B (JSON)  │
- │   @ai_finvanso      │◀── review /  ───│  (python stdlib) │            └──────────────┘
- └────────────┘    balasan      └──────────────────┘
+Developer                     GitHub Actions                   Groq Cloud
+═════════                     ══════════════                   ══════════
+
+ PR dibuka / di-update  ──▶   ai-pr-review.yml   ──┐
+ komentar @ai_finvanso  ──▶   ai-discuss.yml     ──┼── diff + prompt ──▶  Groq
+                                                   │                     (gpt-oss-120b,
+ review / balasan       ◀──   (python stdlib)    ◀─┴──── jawaban ───────   JSON mode)
 ```
 
 | Workflow | Trigger | Aksi |
 |---|---|---|
-| [`ai-pr-review.yml`](../.github/workflows/ai-pr-review.yml) | `pull_request` (opened/synchronize/reopened) | Review terstruktur + inline comment |
-| [`ai-discuss.yml`](../.github/workflows/ai-discuss.yml) | `issue_comment`, `pull_request_review_comment` | Balas mention `@ai_finvanso` |
+| [`ai-pr-review.yml`](../.github/workflows/ai-pr-review.yml) | `pull_request` (opened/synchronize/reopened) + `workflow_dispatch` | Review terstruktur + inline comment |
+| [`ai-discuss.yml`](../.github/workflows/ai-discuss.yml) | `issue_comment`, `pull_request_review_comment` + `workflow_dispatch` | Balas mention `@ai_finvanso` |
 
 | Script | Peran |
 |---|---|
@@ -83,7 +85,7 @@ Bot ini sengaja dibangun dengan beberapa keputusan keamanan eksplisit:
    Actions → New repository secret*:
    - `GROQ_API_KEY` = API key tadi.
 3. *(Opsional)* **Ganti model** tanpa ubah kode — set *Variables* →
-   `GROQ_MODEL` (default `llama-3.3-70b-versatile`). Berguna karena Groq
+   `GROQ_MODEL` (default `openai/gpt-oss-120b`). Berguna karena Groq
    sesekali men-deprecate model.
 
 Tidak ada langkah lain — tidak ada server, tidak ada `pip install`.
@@ -99,7 +101,17 @@ Tidak ada langkah lain — tidak ada server, tidak ada `pip install`.
   - Di thread inline (tombol *Reply* pada komentar di baris diff): `@ai_finvanso kasih
     versi yang pakai mounted check dong`
 
-> Mention yang dipakai adalah `@ai_finvanso` (huruf kecil).
+> Mention yang dipakai adalah `@ai_finvanso` — **bukan** `@ai` (itu user GitHub
+> asli yang akan ter-notify). Underscore juga bukan karakter username GitHub
+> yang valid, jadi mention ini dijamin tidak pernah nge-ping akun siapa pun.
+
+**Picu manual (`workflow_dispatch`).** Kalau event GitHub telat/stuck diproses
+(mis. tepat setelah Actions di-enable ulang), jalankan dari tab *Actions → pilih
+workflow → Run workflow*:
+
+- **AI PR Review** → isi `pr_number` → review ulang PR tsb.
+- **AI PR Discussion** → isi `pr_number` → jawab komentar `@ai_finvanso` terakhir di PR tsb.
+- Via CLI: `gh workflow run ai-pr-review.yml -f pr_number=3`
 
 ---
 
