@@ -710,32 +710,26 @@ class _HomepageState extends State<Homepage> with TickerProviderStateMixin {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Icon(greeting.icon, color: const Color(0xFFF59E0B), size: 16),
-                  const SizedBox(width: 6),
-                  Text(
-                    greeting.text,
-                    style: TextStyle(
-                      color: subtextColor,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
+              Text(
+                greeting.text,
+                style: TextStyle(
+                  color: subtextColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
               const SizedBox(height: 4),
               Row(
                 children: [
                   Flexible(
                     child: Text(
-                      '${_auth.displayLabel} 👋',
+                      _auth.displayLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: textColor,
                         fontSize: 24,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
@@ -743,24 +737,24 @@ class _HomepageState extends State<Homepage> with TickerProviderStateMixin {
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 3),
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                        color: subtextColor?.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const Text(
+                      child: Text(
                         'Tamu',
                         style: TextStyle(
-                          color: Color(0xFFB45309),
+                          color: subtextColor,
                           fontSize: 11,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                   ],
                 ],
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 dateStr,
                 style: TextStyle(color: subtextColor, fontSize: 12),
@@ -771,29 +765,18 @@ class _HomepageState extends State<Homepage> with TickerProviderStateMixin {
         _buildNotifBell(isDark, textColor, cardColor),
         const SizedBox(width: 12),
         Container(
-          width: 50,
-          height: 50,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            gradient: const LinearGradient(
-              colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF6366F1).withValues(alpha: 0.35),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
+            color: const Color(0xFF6366F1),
           ),
           child: Center(
             child: Text(
               _auth.displayLabel[0].toUpperCase(),
               style: const TextStyle(
                 color: Colors.white,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 fontSize: 18,
               ),
             ),
@@ -816,8 +799,8 @@ class _HomepageState extends State<Homepage> with TickerProviderStateMixin {
         clipBehavior: Clip.none,
         children: [
           Container(
-            width: 50,
-            height: 50,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
               color: cardColor,
               borderRadius: BorderRadius.circular(16),
