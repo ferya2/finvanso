@@ -16,7 +16,8 @@ dua arah langsung di dalam thread PR.
 
 - **Review PR terstruktur.** Saat PR dibuka/di-update, bot mem-posting *GitHub
   Pull Request Review* (bukan sekadar komentar issue) berisi ringkasan + temuan
-  **inline per baris** dengan label severity `[TINGGI]/[SEDANG]/[RENDAH]`.
+  **inline per baris** dengan label severity `[HIGH]/[MEDIUM]/[LOW]`. Balasan
+  bot ditulis dalam Bahasa Inggris.
 - **Fokus AppSec mobile.** System prompt diarahkan ke kerentanan khas mobile:
   API key/token hardcoded, penyimpanan lokal tak aman, deep link tak divalidasi,
   leak controller/stream, `BuildContext` lintas async gap, rebuild mahal.
