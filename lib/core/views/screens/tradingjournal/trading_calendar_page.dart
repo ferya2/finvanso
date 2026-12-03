@@ -111,7 +111,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -149,7 +149,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         _navButton(Icons.chevron_right_rounded, _nextMonth, cardColor, textColor),
@@ -205,7 +205,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
                   style: TextStyle(
                     color: totalColor,
                     fontSize: 22,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -224,7 +224,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
       children: [
         Text(value,
             style: TextStyle(
-                color: color, fontSize: 18, fontWeight: FontWeight.bold)),
+                color: color, fontSize: 18, fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
         Text(label, style: TextStyle(color: color.withValues(alpha: 0.8), fontSize: 10)),
       ],
@@ -360,7 +360,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
                 style: TextStyle(
                   color: hasTrades ? fgColor : textColor,
                   fontSize: 12,
-                  fontWeight: isToday ? FontWeight.bold : FontWeight.w500,
+                  fontWeight: isToday ? FontWeight.w600 : FontWeight.w500,
                 ),
               ),
               if (hasTrades) ...[
@@ -372,7 +372,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
                     style: TextStyle(
                       color: fgColor,
                       fontSize: 9,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -458,7 +458,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
                   style: TextStyle(
                     color: textColor,
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const Spacer(),
@@ -467,7 +467,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
                   style: TextStyle(
                     color: total > 0 ? _green : (total < 0 ? _red : textColor),
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -512,7 +512,7 @@ class _TradingCalendarPageState extends State<TradingCalendarPage> {
                 style: TextStyle(
                   color: j.tradeType == 'buy' ? _green : _red,
                   fontSize: 10,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),

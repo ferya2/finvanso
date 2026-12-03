@@ -143,14 +143,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      statusColor.withValues(alpha: 0.8),
-                      statusColor.withValues(alpha: 0.4),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: statusColor,
                 ),
                 child: SafeArea(
                   child: Padding(
@@ -181,7 +174,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 28,
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                       const SizedBox(width: 12),
@@ -198,7 +191,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 12,
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ),
@@ -249,7 +242,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: statusColor.withValues(alpha: 0.3),
-                          width: 2,
+                          width: 1,
                         ),
                         boxShadow: isDark ? null : [
                           BoxShadow(
@@ -271,7 +264,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                 style: TextStyle(
                                   color: statusColor,
                                   fontSize: 24,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -290,7 +283,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                       ? const Color(0xFF10B981)
                                       : const Color(0xFFEF4444),
                                   fontSize: 24,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -305,7 +298,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                 style: TextStyle(
                                   color: textColor,
                                   fontSize: 24,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -338,7 +331,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                           style: TextStyle(
                             color: textColor,
                             fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -346,9 +339,9 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                         _buildDetailRow('Stop Loss', _journal.stopLoss.toString(), const Color(0xFFEF4444), subtextColor),
                         _buildDetailRow('Take Profit', _journal.takeProfit.toString(), const Color(0xFF10B981), subtextColor),
                         if (_journal.exitPrice != null)
-                          _buildDetailRow('Exit Price', _journal.exitPrice.toString(), const Color(0xFF6366F1), subtextColor),
+                          _buildDetailRow('Exit Price', _journal.exitPrice.toString(), textColor, subtextColor),
                         _buildDetailRow('Lot Size', _journal.lotSize.toString(), textColor, subtextColor),
-                        _buildDetailRow('Risk:Reward', '1:${_journal.riskRewardRatio.toStringAsFixed(2)}', const Color(0xFF6366F1), subtextColor),
+                        _buildDetailRow('Risk:Reward', '1:${_journal.riskRewardRatio.toStringAsFixed(2)}', textColor, subtextColor),
                       ],
                     ),
                   ),
@@ -383,7 +376,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                 style: TextStyle(
                                   color: textColor,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -416,7 +409,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                 style: TextStyle(
                                   color: textColor,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -450,7 +443,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                           style: TextStyle(
                             color: textColor,
                             fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -459,10 +452,10 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+                                color: textColor.withValues(alpha: 0.06),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: const Icon(Icons.login_rounded, color: Color(0xFF6366F1), size: 24),
+                              child: Icon(Icons.login_rounded, color: textColor.withValues(alpha: 0.7), size: 22),
                             ),
                             const SizedBox(width: 14),
                             Expanded(
@@ -491,10 +484,10 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                               Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: statusColor.withValues(alpha: 0.15),
+                                  color: textColor.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                child: Icon(Icons.logout_rounded, color: statusColor, size: 24),
+                                child: Icon(Icons.logout_rounded, color: textColor.withValues(alpha: 0.7), size: 22),
                               ),
                               const SizedBox(width: 14),
                               Expanded(
@@ -561,10 +554,10 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1).withValues(alpha: 0.15),
+                              color: textColor.withValues(alpha: 0.06),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Icon(Icons.psychology_rounded, color: Color(0xFF6366F1), size: 24),
+                            child: Icon(Icons.psychology_rounded, color: textColor.withValues(alpha: 0.7), size: 22),
                           ),
                           const SizedBox(width: 14),
                           Expanded(
@@ -609,10 +602,10 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                               Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFF59E0B).withValues(alpha: 0.15),
+                                  color: textColor.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
-                                child: const Icon(Icons.note_rounded, color: Color(0xFFF59E0B), size: 20),
+                                child: Icon(Icons.note_rounded, color: textColor.withValues(alpha: 0.7), size: 20),
                               ),
                               const SizedBox(width: 12),
                               Text(
@@ -620,7 +613,7 @@ class _TradingJournalDetailPageState extends State<TradingJournalDetailPage> {
                                 style: TextStyle(
                                   color: textColor,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ],

@@ -263,7 +263,7 @@ class _AddTradingJournalPageState extends State<AddTradingJournalPage> {
           style: TextStyle(
             color: textColor,
             fontSize: 18,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
         centerTitle: true,
@@ -347,7 +347,7 @@ class _AddTradingJournalPageState extends State<AddTradingJournalPage> {
                               'BUY',
                               style: TextStyle(
                                 color: _tradeType == 'buy' ? Colors.white : textColor,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
@@ -380,7 +380,7 @@ class _AddTradingJournalPageState extends State<AddTradingJournalPage> {
                               'SELL',
                               style: TextStyle(
                                 color: _tradeType == 'sell' ? Colors.white : textColor,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
@@ -934,7 +934,7 @@ class _AddTradingJournalPageState extends State<AddTradingJournalPage> {
                   style: const TextStyle(
                     color: Color(0xFFEF4444),
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -949,7 +949,7 @@ class _AddTradingJournalPageState extends State<AddTradingJournalPage> {
                 '1:${rr.toStringAsFixed(1)}',
                 style: const TextStyle(
                   color: Color(0xFF6366F1),
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -962,7 +962,7 @@ class _AddTradingJournalPageState extends State<AddTradingJournalPage> {
                   style: const TextStyle(
                     color: Color(0xFF10B981),
                     fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
