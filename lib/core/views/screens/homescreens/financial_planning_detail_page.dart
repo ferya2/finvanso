@@ -24,6 +24,10 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
   late double _current;
   late List<Map<String, dynamic>> _transactions;
 
+  // Aksen per-goal dari caller; fallback indigo kalau list kosong (hindari RangeError).
+  Color get _accent =>
+      widget.gradient.isNotEmpty ? widget.gradient[0] : const Color(0xFF6366F1);
+
   @override
   void initState() {
     super.initState();
@@ -50,7 +54,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
           SliverAppBar(
             expandedHeight: 280,
             pinned: true,
-            backgroundColor: widget.gradient[0],
+            backgroundColor: _accent,
             leading: IconButton(
               icon: Container(
                 padding: const EdgeInsets.all(8),
@@ -78,7 +82,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
             flexibleSpace: FlexibleSpaceBar(
               background: Container(
                 decoration: BoxDecoration(
-                  color: widget.gradient[0],
+                  color: _accent,
                 ),
                 child: SafeArea(
                   child: Column(
@@ -363,7 +367,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
       // Floating Action Button
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddDepositDialog(context, isDark, textColor, subtextColor, cardColor),
-        backgroundColor: widget.gradient[0],
+        backgroundColor: _accent,
         icon: const Icon(Icons.add_rounded, color: Colors.white),
         label: const Text(
           'Tambah Setoran',
@@ -491,7 +495,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                               Text(
                                 widget.title,
                                 style: TextStyle(
-                                  color: widget.gradient[0],
+                                  color: _accent,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -534,7 +538,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                               child: Text(
                                 'Rp',
                                 style: TextStyle(
-                                  color: widget.gradient[0],
+                                  color: _accent,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -564,13 +568,13 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                                       color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF5F5F7),
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
-                                        color: widget.gradient[0].withValues(alpha: 0.3),
+                                        color: _accent.withValues(alpha: 0.3),
                                       ),
                                     ),
                                     child: Text(
                                       'Rp ${_formatNumber(amount)}',
                                       style: TextStyle(
-                                        color: widget.gradient[0],
+                                        color: _accent,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -648,7 +652,7 @@ class _FinancialPlanningDetailPageState extends State<FinancialPlanningDetailPag
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: widget.gradient[0],
+                            backgroundColor: _accent,
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
